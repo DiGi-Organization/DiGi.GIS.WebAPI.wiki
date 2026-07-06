@@ -1,5 +1,3 @@
-# DiGi.GIS.PostgreSQL.WebAPI Wiki
-
 Web API server endpoints delivering PostGIS spatial features and vector tiles to client plugins and web pages.
 
 * **Target Framework:** `net10.0`
