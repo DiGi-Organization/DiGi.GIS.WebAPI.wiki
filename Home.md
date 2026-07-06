@@ -2,6 +2,8 @@
 
 Web API server endpoints delivering PostGIS spatial features and vector tiles to client plugins and web pages.
 
+* **Target Framework:** `net10.0`
+
 ### 🔗 Dependencies
 *   [DiGi.Analytical](https://github.com/ZiolkowskiJakub/DiGi.Analytical/wiki)
 *   [DiGi.BDL](https://github.com/ZiolkowskiJakub/DiGi.BDL/wiki)
