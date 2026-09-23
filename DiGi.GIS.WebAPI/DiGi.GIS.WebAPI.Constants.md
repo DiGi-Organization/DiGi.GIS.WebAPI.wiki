@@ -57,6 +57,32 @@ public const string GISWebAPIConfigurationFile = "GIS_WebAPI.conf";
 #### Field Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
+<a name='DiGi.GIS.WebAPI.Constants.Header'></a>
+
+## Header Class
+
+Provides the names of the HTTP headers the GIS Web API sets on its responses\.
+
+```csharp
+public static class Header
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → Header
+### Fields
+
+<a name='DiGi.GIS.WebAPI.Constants.Header.NextCursor'></a>
+
+## Header\.NextCursor Field
+
+The response header carrying the cursor of the next page of a physical\-order building data read\. Absent when the county part is exhausted, and absent when the endpoint answered in reference order instead\.
+
+```csharp
+public const string NextCursor = "DiGi-Next-Cursor";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.GIS.WebAPI.Constants.Name'></a>
 
 ## Name Class
@@ -68,20 +94,118 @@ public static class Name
 ```
 
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → Name
-### Fields
 
 <a name='DiGi.GIS.WebAPI.Constants.Name.Client'></a>
 
-## Name\.Client Field
+## Name\.Client Class
 
-Represents the identifier for the GIS client\.
+Provides the identifiers for the named HTTP clients created by the Web API\.
 
 ```csharp
-public static string Client;
+public static class Name.Client
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → Client
+### Fields
+
+<a name='DiGi.GIS.WebAPI.Constants.Name.Client.Geoportal'></a>
+
+## Name\.Client\.Geoportal Field
+
+The Geoportal client identifier\.
+
+```csharp
+public static string Geoportal;
 ```
 
 #### Field Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.GIS.WebAPI.Constants.Name.Client.GIS'></a>
+
+## Name\.Client\.GIS Field
+
+The GIS client identifier\.
+
+```csharp
+public static string GIS;
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.GIS.WebAPI.Constants.Name.Client.GUGiK'></a>
+
+## Name\.Client\.GUGiK Field
+
+The GUGiK \(Główny Urząd Geodezji i Kartografii\) client identifier\.
+
+```csharp
+public static string GUGiK;
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.GIS.WebAPI.Constants.OrtoDatas'></a>
+
+## OrtoDatas Class
+
+Provides the limits applied to orthophoto queries served by the GIS PostgreSQL Web API\.
+
+```csharp
+public static class OrtoDatas
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → OrtoDatas
+### Fields
+
+<a name='DiGi.GIS.WebAPI.Constants.OrtoDatas.MaximumCoverageCountyCount'></a>
+
+## OrtoDatas\.MaximumCoverageCountyCount Field
+
+The largest number of distinct counties one coverage request may have measured exactly\.
+
+A subdivision or a municipality has no partition of its own, so its coverage is counted rather than estimated - one read per side of the county it sits in, measured at 0.10 s for a county of 33 000 buildings and 0.63 s for the largest in the country. Every subdivision and municipality of one county is served from that single pass, so the cost follows the counties named and not the identifiers.
+
+The ceiling of 500 allows full-country listings covering all 380 Polish counties at once, while protecting the database connection pool against unbounded input.
+
+```csharp
+public static readonly int MaximumCoverageCountyCount;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GIS.WebAPI.Constants.OrtoDatas.MaximumSampleCount'></a>
+
+## OrtoDatas\.MaximumSampleCount Field
+
+The largest number of references a subdivision comparison may name back per category\.
+
+The comparison itself walks a whole county, and the counts it returns are exact whatever this is set to. The samples exist to make a disagreement actionable without returning a hundred thousand strings, so the ceiling bounds the response rather than the work.
+
+```csharp
+public static readonly int MaximumSampleCount;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GIS.WebAPI.Constants.OrtoDatas.MaximumSummaryCountyCount'></a>
+
+## OrtoDatas\.MaximumSummaryCountyCount Field
+
+The largest number of counties a summary or queue request may name at once\.
+
+Each county costs a grouped aggregate over one partition, which is cheap, but the request is unauthenticated and naming every county in the country in one call is not what these are for. Omitting the identifiers entirely is still allowed and answers every partition in a single grouped statement, which is one query rather than many.
+
+```csharp
+public static readonly int MaximumSummaryCountyCount;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
 <a name='DiGi.GIS.WebAPI.Constants.Terrain'></a>
 
