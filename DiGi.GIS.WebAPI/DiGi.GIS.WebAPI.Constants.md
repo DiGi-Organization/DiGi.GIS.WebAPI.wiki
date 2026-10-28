@@ -3,6 +3,77 @@
 ## DiGi\.GIS\.WebAPI\.Constants Namespace
 ### Classes
 
+<a name='DiGi.GIS.WebAPI.Constants.Building2D'></a>
+
+## Building2D Class
+
+Provides the limits applied to building 2D queries served by the GIS PostgreSQL Web API\.
+
+```csharp
+public static class Building2D
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → Building2D
+### Fields
+
+<a name='DiGi.GIS.WebAPI.Constants.Building2D.MaximumEstimatedCountCountyCount'></a>
+
+## Building2D\.MaximumEstimatedCountCountyCount Field
+
+The largest number of county parts a single estimated count request may name\.
+
+An estimate is read from the catalogue rather than the table, so the whole country - 406 county parts - costs one query and is well inside the cap. The cap only stops a request from naming an unbounded list.
+
+```csharp
+public static readonly int MaximumEstimatedCountCountyCount;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GIS.WebAPI.Constants.BuildingData'></a>
+
+## BuildingData Class
+
+Provides the limits applied to building data queries served by the GIS PostgreSQL Web API\.
+
+```csharp
+public static class BuildingData
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → BuildingData
+### Fields
+
+<a name='DiGi.GIS.WebAPI.Constants.BuildingData.MaximumAdministrativeAreal2DCountyCount'></a>
+
+## BuildingData\.MaximumAdministrativeAreal2DCountyCount Field
+
+The largest number of distinct counties one area count may iterate\.
+
+An area above the subdivision level is counted one county partition at a time, sequentially, so the cost follows the counties its subdivisions sit in. The ceiling of 500 allows a whole-country count across all 406 county parts, while protecting the database connection pool against unbounded input.
+
+```csharp
+public static readonly int MaximumAdministrativeAreal2DCountyCount;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GIS.WebAPI.Constants.BuildingData.MaximumAggregateSummariesMeasureCount'></a>
+
+## BuildingData\.MaximumAggregateSummariesMeasureCount Field
+
+The largest number of single\-value aggregate measures one `aggregatesummary/batch` request may carry\.
+
+The measures share one filter, one connection and one SQL command, so the cost follows the measure count. The ceiling of 100 is a guardrail against pathological requests - far above any realistic client - and stays at the converter's own cap so the 400 pre-check and the converter's refusal agree (DiGi-Organization/DiGi.GIS.WebAPI#56).
+
+```csharp
+public static readonly int MaximumAggregateSummariesMeasureCount;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
 <a name='DiGi.GIS.WebAPI.Constants.Compression'></a>
 
 ## Compression Class
@@ -69,6 +140,19 @@ public static class Header
 
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → Header
 ### Fields
+
+<a name='DiGi.GIS.WebAPI.Constants.Header.EPWFileId'></a>
+
+## Header\.EPWFileId Field
+
+The response header of `gis/epwfile/item` carrying the id of the `epw_file` row whose file the body holds, as an invariant integer\. A client stores it as the weather source id of a solar radiation summary; the body is unchanged\.
+
+```csharp
+public const string EPWFileId = "DiGi-EPWFile-Id";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 <a name='DiGi.GIS.WebAPI.Constants.Header.NextCursor'></a>
 
@@ -185,8 +269,10 @@ The largest number of references a subdivision comparison may name back per cate
 
 The comparison itself walks a whole county, and the counts it returns are exact whatever this is set to. The samples exist to make a disagreement actionable without returning a hundred thousand strings, so the ceiling bounds the response rather than the work.
 
+`const` rather than `static readonly` so `subdivisionlinksbycountyid` can carry it as the maximum of a [System\.ComponentModel\.DataAnnotations\.RangeAttribute](https://learn.microsoft.com/en-us/dotnet/api/system.componentmodel.dataannotations.rangeattribute 'System\.ComponentModel\.DataAnnotations\.RangeAttribute'), whose argument has to be a compile-time constant (DiGi-Organization/DiGi.GIS.WebAPI#47).
+
 ```csharp
-public static readonly int MaximumSampleCount;
+public const int MaximumSampleCount = 1000;
 ```
 
 #### Field Value
@@ -202,6 +288,32 @@ Each county costs a grouped aggregate over one partition, which is cheap, but th
 
 ```csharp
 public static readonly int MaximumSummaryCountyCount;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GIS.WebAPI.Constants.SolarRadiation'></a>
+
+## SolarRadiation Class
+
+Provides the constants of the stored solar radiation endpoints\.
+
+```csharp
+public static class SolarRadiation
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → SolarRadiation
+### Fields
+
+<a name='DiGi.GIS.WebAPI.Constants.SolarRadiation.HourCount'></a>
+
+## SolarRadiation\.HourCount Field
+
+The number of hours of the solar reference year, and so the length of every surface's shading factors a stored result must carry: 365 days of 24 hours, 29 February excluded\.
+
+```csharp
+public const int HourCount = 8760;
 ```
 
 #### Field Value
@@ -296,8 +408,10 @@ The terrain endpoints are unauthenticated reads with no natural ceiling of their
 
 The cap is a half-extent, so the largest search area is 4 km by 4 km. Counties are sampled onto a lattice between 10 m and 100 m, which puts the worst case at roughly 160 000 points. Raising this is safe only if the finest lattice is never queried at the new size - at 5 000 m the same lattice yields about a million points.
 
+`const` rather than `static readonly` so the terrain mesh endpoints can carry it as a [System\.ComponentModel\.DataAnnotations\.RangeAttribute](https://learn.microsoft.com/en-us/dotnet/api/system.componentmodel.dataannotations.rangeattribute 'System\.ComponentModel\.DataAnnotations\.RangeAttribute') maximum, which has to be a compile-time constant.
+
 ```csharp
-public static readonly double MaximumRadius;
+public const double MaximumRadius = 2000;
 ```
 
 #### Field Value
@@ -311,8 +425,10 @@ The finest lattice, in model units, a coverage or gap request may be measured ag
 
 The work of those endpoints rises with the square of how fine the lattice is: they generate every node of a county and decide each one against its outlines. A county of 1 000 square kilometres is 100 000 nodes at 100 m and 10 million at 10 m, and below that the request stops being a diagnostic and becomes a denial of service that anyone can send.
 
+`const` rather than `static readonly` so the lattice endpoints can carry it as the floor of a [MinimumAttribute](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.MinimumAttribute 'DiGi\.GIS\.WebAPI\.Classes\.MinimumAttribute'), whose argument has to be a compile-time constant, the way [MaximumRadius](DiGi.GIS.WebAPI.Constants.md#DiGi.GIS.WebAPI.Constants.Terrain.MaximumRadius 'DiGi\.GIS\.WebAPI\.Constants\.Terrain\.MaximumRadius') became one for [System\.ComponentModel\.DataAnnotations\.RangeAttribute](https://learn.microsoft.com/en-us/dotnet/api/system.componentmodel.dataannotations.rangeattribute 'System\.ComponentModel\.DataAnnotations\.RangeAttribute') (DiGi-Organization/DiGi.GIS.WebAPI#47).
+
 ```csharp
-public static readonly double MinimumGridSize;
+public const double MinimumGridSize = 10;
 ```
 
 #### Field Value

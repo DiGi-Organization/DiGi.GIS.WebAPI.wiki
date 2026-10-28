@@ -3,6 +3,295 @@
 ## DiGi\.GIS\.WebAPI\.Classes Namespace
 ### Classes
 
+<a name='DiGi.GIS.WebAPI.Classes.AddressPointController'></a>
+
+## AddressPointController Class
+
+Web API controller for PRG address points: stores the address points of a county and searches buildings by address\.
+
+```csharp
+public class AddressPointController : DiGi.WebAPI.Classes.WebAPIController
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [Microsoft\.AspNetCore\.Mvc\.ControllerBase](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.controllerbase 'Microsoft\.AspNetCore\.Mvc\.ControllerBase') → [DiGi\.WebAPI\.Classes\.WebAPIController](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.webapicontroller 'DiGi\.WebAPI\.Classes\.WebAPIController') → AddressPointController
+### Constructors
+
+<a name='DiGi.GIS.WebAPI.Classes.AddressPointController.AddressPointController(DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher,DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.AdministrativeAreal2DPostgreSQLConverter)'></a>
+
+## AddressPointController\(GISWebAPIConfigurationFileWatcher, AddressPointPostgreSQLConverter, Building2DPostgreSQLConverter, AdministrativeAreal2DPostgreSQLConverter\) Constructor
+
+Initializes a new instance of the [AddressPointController](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.AddressPointController 'DiGi\.GIS\.WebAPI\.Classes\.AddressPointController') class\.
+
+```csharp
+public AddressPointController(DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher GISWebAPIConfigurationFileWatcher, DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter addressPointPostgreSQLConverter, DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter building2DPostgreSQLConverter, DiGi.GIS.PostgreSQL.Classes.AdministrativeAreal2DPostgreSQLConverter administrativeAreal2DPostgreSQLConverter);
+```
+#### Parameters
+
+<a name='DiGi.GIS.WebAPI.Classes.AddressPointController.AddressPointController(DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher,DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.AdministrativeAreal2DPostgreSQLConverter).GISWebAPIConfigurationFileWatcher'></a>
+
+`GISWebAPIConfigurationFileWatcher` [GISWebAPIConfigurationFileWatcher](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher 'DiGi\.GIS\.WebAPI\.Classes\.GISWebAPIConfigurationFileWatcher')
+
+The configuration file watcher holding the access key and the [AllowUpdateAddressPoint](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher.AllowUpdateAddressPoint 'DiGi\.GIS\.WebAPI\.Classes\.GISWebAPIConfigurationFileWatcher\.AllowUpdateAddressPoint') flag\.
+
+<a name='DiGi.GIS.WebAPI.Classes.AddressPointController.AddressPointController(DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher,DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.AdministrativeAreal2DPostgreSQLConverter).addressPointPostgreSQLConverter'></a>
+
+`addressPointPostgreSQLConverter` [DiGi\.GIS\.PostgreSQL\.Classes\.AddressPointPostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.classes.addresspointpostgresqlconverter 'DiGi\.GIS\.PostgreSQL\.Classes\.AddressPointPostgreSQLConverter')
+
+The converter of the address point table\.
+
+<a name='DiGi.GIS.WebAPI.Classes.AddressPointController.AddressPointController(DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher,DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.AdministrativeAreal2DPostgreSQLConverter).building2DPostgreSQLConverter'></a>
+
+`building2DPostgreSQLConverter` [DiGi\.GIS\.PostgreSQL\.Classes\.Building2DPostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.classes.building2dpostgresqlconverter 'DiGi\.GIS\.PostgreSQL\.Classes\.Building2DPostgreSQLConverter')
+
+The converter the building footprints the points are matched to are read through\.
+
+<a name='DiGi.GIS.WebAPI.Classes.AddressPointController.AddressPointController(DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher,DiGi.GIS.PostgreSQL.Classes.AddressPointPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.AdministrativeAreal2DPostgreSQLConverter).administrativeAreal2DPostgreSQLConverter'></a>
+
+`administrativeAreal2DPostgreSQLConverter` [DiGi\.GIS\.PostgreSQL\.Classes\.AdministrativeAreal2DPostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.classes.administrativeareal2dpostgresqlconverter 'DiGi\.GIS\.PostgreSQL\.Classes\.AdministrativeAreal2DPostgreSQLConverter')
+
+The converter the county part polygons and the sibling parts of a county are read through\.
+### Methods
+
+<a name='DiGi.GIS.WebAPI.Classes.AddressPointController.GetAddressPointsByReferenceAsync(string,System.Threading.CancellationToken)'></a>
+
+## AddressPointController\.GetAddressPointsByReferenceAsync\(string, CancellationToken\) Method
+
+Retrieves the address points matched to one building: the reverse of [GetBuildingsByAddressAsync\(string, string, Nullable&lt;int&gt;, Nullable&lt;int&gt;, CancellationToken\)](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.AddressPointController.GetBuildingsByAddressAsync(string,string,System.Nullable_int_,System.Nullable_int_,System.Threading.CancellationToken) 'DiGi\.GIS\.WebAPI\.Classes\.AddressPointController\.GetBuildingsByAddressAsync\(string, string, System\.Nullable\<int\>, System\.Nullable\<int\>, System\.Threading\.CancellationToken\)')\.
+
+A building may hold any number of address points; a building with none answers an empty array.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> GetAddressPointsByReferenceAsync(string? reference, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.WebAPI.Classes.AddressPointController.GetAddressPointsByReferenceAsync(string,System.Threading.CancellationToken).reference'></a>
+
+`reference` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The `building_2d` reference of the building\. Required\.
+
+<a name='DiGi.GIS.WebAPI.Classes.AddressPointController.GetAddressPointsByReferenceAsync(string,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token to observe\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. 200 with the matches \(an empty array when none\), 400 for a missing reference, or 500 when the lookup could not run\.
+
+<a name='DiGi.GIS.WebAPI.Classes.AddressPointController.GetBuildingsByAddressAsync(string,string,System.Nullable_int_,System.Nullable_int_,System.Threading.CancellationToken)'></a>
+
+## AddressPointController\.GetBuildingsByAddressAsync\(string, string, Nullable\<int\>, Nullable\<int\>, CancellationToken\) Method
+
+Searches the buildings by address: a free\-text street or locality name, tolerating typos, missing diacritics and partial names, optionally narrowed by house number and county part\.
+
+Answers the matched address points in rank order - similarity first, then an exact house number before a prefix match (`12` finds `12A` and `12/3`, not `120`). Each [DiGi\.GIS\.Classes\.AddressPointMatch](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.classes.addresspointmatch 'DiGi\.GIS\.Classes\.AddressPointMatch') carries the reference and guid of its building together with the address point; points matched to no building are left out. Read the building geometry through `gis/building2d/itemsbyreferences`.
+
+[countyId](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.AddressPointController.GetBuildingsByAddressAsync(string,string,System.Nullable_int_,System.Nullable_int_,System.Threading.CancellationToken).countyId 'DiGi\.GIS\.WebAPI\.Classes\.AddressPointController\.GetBuildingsByAddressAsync\(string, string, System\.Nullable\<int\>, System\.Nullable\<int\>, System\.Threading\.CancellationToken\)\.countyId') filters on one county <b>part</b>: a county with disconnected territory is stored as one row per part, so search such a county without the filter, or once per part.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> GetBuildingsByAddressAsync(string? text, string? houseNumber, System.Nullable<int> countyId, System.Nullable<int> limit=20, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.WebAPI.Classes.AddressPointController.GetBuildingsByAddressAsync(string,string,System.Nullable_int_,System.Nullable_int_,System.Threading.CancellationToken).text'></a>
+
+`text` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The street or locality name to search for, as typed\. Required\.
+
+<a name='DiGi.GIS.WebAPI.Classes.AddressPointController.GetBuildingsByAddressAsync(string,string,System.Nullable_int_,System.Nullable_int_,System.Threading.CancellationToken).houseNumber'></a>
+
+`houseNumber` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The house number to narrow the result to, or null for any\.
+
+<a name='DiGi.GIS.WebAPI.Classes.AddressPointController.GetBuildingsByAddressAsync(string,string,System.Nullable_int_,System.Nullable_int_,System.Threading.CancellationToken).countyId'></a>
+
+`countyId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The county part id to narrow the result to, or null for every county\.
+
+<a name='DiGi.GIS.WebAPI.Classes.AddressPointController.GetBuildingsByAddressAsync(string,string,System.Nullable_int_,System.Nullable_int_,System.Threading.CancellationToken).limit'></a>
+
+`limit` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The maximum number of results, from 1 to 100\. Out\-of\-range values are refused, not clamped\.
+
+<a name='DiGi.GIS.WebAPI.Classes.AddressPointController.GetBuildingsByAddressAsync(string,string,System.Nullable_int_,System.Nullable_int_,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token to observe\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. 200 with the matches \(an empty array when none\), or 400 for a missing or empty text, a text that normalises to nothing, or an invalid limit or county id\.
+
+<a name='DiGi.GIS.WebAPI.Classes.AddressPointController.GetCountByCountyIdAsync(System.Nullable_int_,int,System.Threading.CancellationToken)'></a>
+
+## AddressPointController\.GetCountByCountyIdAsync\(Nullable\<int\>, int, CancellationToken\) Method
+
+Counts the stored address points by how each was matched to a building footprint, for one county part or for the whole table\.
+
+Answers an [DiGi\.GIS\.PostgreSQL\.Classes\.AddressPointCountResult](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.classes.addresspointcountresult 'DiGi\.GIS\.PostgreSQL\.Classes\.AddressPointCountResult'): the points inside a footprint, assigned to the nearest one, and matched to none, together with the total. [countyId](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.AddressPointController.GetCountByCountyIdAsync(System.Nullable_int_,int,System.Threading.CancellationToken).countyId 'DiGi\.GIS\.WebAPI\.Classes\.AddressPointController\.GetCountByCountyIdAsync\(System\.Nullable\<int\>, int, System\.Threading\.CancellationToken\)\.countyId') is optional and <b>omitting it counts the whole table</b>, which scans every row; raise [commandTimeout](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.AddressPointController.GetCountByCountyIdAsync(System.Nullable_int_,int,System.Threading.CancellationToken).commandTimeout 'DiGi\.GIS\.WebAPI\.Classes\.AddressPointController\.GetCountByCountyIdAsync\(System\.Nullable\<int\>, int, System\.Threading\.CancellationToken\)\.commandTimeout') if a large table needs it. It filters on one county <b>part</b>: a county with disconnected territory is stored as one row per part, so count such a county once per part. A county part with no rows counts zero, not an error.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> GetCountByCountyIdAsync(System.Nullable<int> countyId, int commandTimeout=600, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.WebAPI.Classes.AddressPointController.GetCountByCountyIdAsync(System.Nullable_int_,int,System.Threading.CancellationToken).countyId'></a>
+
+`countyId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The county part id to count under, or null for the whole table\.
+
+<a name='DiGi.GIS.WebAPI.Classes.AddressPointController.GetCountByCountyIdAsync(System.Nullable_int_,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\. Defaults to 600 seconds\.
+
+<a name='DiGi.GIS.WebAPI.Classes.AddressPointController.GetCountByCountyIdAsync(System.Nullable_int_,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token to observe\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. 200 with the [DiGi\.GIS\.PostgreSQL\.Classes\.AddressPointCountResult](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.classes.addresspointcountresult 'DiGi\.GIS\.PostgreSQL\.Classes\.AddressPointCountResult'), 400 for a non\-positive county id or a negative timeout, 503 for a transient database failure, or 500 when the count could not run\.
+
+<a name='DiGi.GIS.WebAPI.Classes.AddressPointController.UpdateItemsByCountyIdsAsync(System.Text.Json.Nodes.JsonArray,int[],string,System.Threading.CancellationToken)'></a>
+
+## AddressPointController\.UpdateItemsByCountyIdsAsync\(JsonArray, int\[\], string, CancellationToken\) Method
+
+Stores the PRG address points of one county: assigns every point to the county part it lies in, matches it to the nearest `building_2d` footprint of that part and writes the match\.
+
+The county part is resolved per point <b>by geometry</b>, never by taking a single id on trust (DiGi.GIS.WebAPI#25): the given ids are first widened to every polygon part of the counties they name, so a caller sending one part of a multi-part county does not lose the points lying in its siblings. A point inside none of the parts is counted as outside and not written.
+
+Answers 401 for a wrong key and, distinctly logged, for a disabled [AllowUpdateAddressPoint](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher.AllowUpdateAddressPoint 'DiGi\.GIS\.WebAPI\.Classes\.GISWebAPIConfigurationFileWatcher\.AllowUpdateAddressPoint') flag; 503 with `Retry-After` for a transient database failure.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> UpdateItemsByCountyIdsAsync(System.Text.Json.Nodes.JsonArray? jsonArray, int[]? countyIds, string? key=null, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.WebAPI.Classes.AddressPointController.UpdateItemsByCountyIdsAsync(System.Text.Json.Nodes.JsonArray,int[],string,System.Threading.CancellationToken).jsonArray'></a>
+
+`jsonArray` [System\.Text\.Json\.Nodes\.JsonArray](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonarray 'System\.Text\.Json\.Nodes\.JsonArray')
+
+The JSON array of [DiGi\.GIS\.Classes\.AddressPoint](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.classes.addresspoint 'DiGi\.GIS\.Classes\.AddressPoint') items to store\.
+
+<a name='DiGi.GIS.WebAPI.Classes.AddressPointController.UpdateItemsByCountyIdsAsync(System.Text.Json.Nodes.JsonArray,int[],string,System.Threading.CancellationToken).countyIds'></a>
+
+`countyIds` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+The county part ids the points belong to, one occurrence per part\. Normally every polygon part of one county\.
+
+<a name='DiGi.GIS.WebAPI.Classes.AddressPointController.UpdateItemsByCountyIdsAsync(System.Text.Json.Nodes.JsonArray,int[],string,System.Threading.CancellationToken).key'></a>
+
+`key` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The secret access key supplied in the request header\.
+
+<a name='DiGi.GIS.WebAPI.Classes.AddressPointController.UpdateItemsByCountyIdsAsync(System.Text.Json.Nodes.JsonArray,int[],string,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token to observe\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. 200 with the [DiGi\.GIS\.PostgreSQL\.Classes\.AddressPointUpdateResult](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.classes.addresspointupdateresult 'DiGi\.GIS\.PostgreSQL\.Classes\.AddressPointUpdateResult'), 204 for an empty body, 400 for invalid input, 401, 500 or 503\.
+
+<a name='DiGi.GIS.WebAPI.Classes.AddressPointsPostTask'></a>
+
+## AddressPointsPostTask Class
+
+Provides functionality to handle the asynchronous posting of multiple PRG [DiGi\.GIS\.Classes\.AddressPoint](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.classes.addresspoint 'DiGi\.GIS\.Classes\.AddressPoint') objects to the GIS PostgreSQL database\.
+
+```csharp
+public class AddressPointsPostTask : DiGi.GIS.WebAPI.Classes.SerializableObjectsPostTask<DiGi.GIS.Classes.AddressPoint>
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.BackgroundTask](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.backgroundtask 'DiGi\.Core\.Classes\.BackgroundTask') → [DiGi\.Core\.Classes\.CancelableBackgroundTask](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.cancelablebackgroundtask 'DiGi\.Core\.Classes\.CancelableBackgroundTask') → [DiGi\.Core\.Classes\.ReportableBackgroundTask&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.reportablebackgroundtask-1 'DiGi\.Core\.Classes\.ReportableBackgroundTask\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.reportablebackgroundtask-1 'DiGi\.Core\.Classes\.ReportableBackgroundTask\`1') → [DiGi\.GIS\.WebAPI\.Classes\.SerializableObjectsPostTask&lt;](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.SerializableObjectsPostTask_T_ 'DiGi\.GIS\.WebAPI\.Classes\.SerializableObjectsPostTask\<T\>')[DiGi\.GIS\.Classes\.AddressPoint](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.classes.addresspoint 'DiGi\.GIS\.Classes\.AddressPoint')[&gt;](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.SerializableObjectsPostTask_T_ 'DiGi\.GIS\.WebAPI\.Classes\.SerializableObjectsPostTask\<T\>') → AddressPointsPostTask
+### Constructors
+
+<a name='DiGi.GIS.WebAPI.Classes.AddressPointsPostTask.AddressPointsPostTask(DiGi.GIS.WebAPI.Classes.GISWebAPIManager)'></a>
+
+## AddressPointsPostTask\(GISWebAPIManager\) Constructor
+
+Initializes a new instance of the AddressPointsPostTask class\.
+
+```csharp
+public AddressPointsPostTask(DiGi.GIS.WebAPI.Classes.GISWebAPIManager GISWebAPIManager);
+```
+#### Parameters
+
+<a name='DiGi.GIS.WebAPI.Classes.AddressPointsPostTask.AddressPointsPostTask(DiGi.GIS.WebAPI.Classes.GISWebAPIManager).GISWebAPIManager'></a>
+
+`GISWebAPIManager` [GISWebAPIManager](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.GISWebAPIManager 'DiGi\.GIS\.WebAPI\.Classes\.GISWebAPIManager')
+
+The [GISWebAPIManager](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.GISWebAPIManager 'DiGi\.GIS\.WebAPI\.Classes\.GISWebAPIManager') used to manage PostgreSQL GIS operations\.
+### Properties
+
+<a name='DiGi.GIS.WebAPI.Classes.AddressPointsPostTask.CountyIds'></a>
+
+## AddressPointsPostTask\.CountyIds Property
+
+Gets or sets the identifiers of the county rows the address points belong to \- every polygon part of one county, never a county code: a multi\-part county holds one row per part, and the server assigns each point to the part it lies in\.
+
+```csharp
+public System.Collections.Generic.IEnumerable<int>? CountyIds { get; set; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+### Methods
+
+<a name='DiGi.GIS.WebAPI.Classes.AddressPointsPostTask.ExecuteAsync(System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.AddressPoint_,System.Collections.Generic.IEnumerable_int_,DiGi.Core.Classes.LongProgressWrapper,System.Threading.CancellationToken)'></a>
+
+## AddressPointsPostTask\.ExecuteAsync\(IEnumerable\<AddressPoint\>, IEnumerable\<int\>, LongProgressWrapper, CancellationToken\) Method
+
+Asynchronously executes the task of posting address points to the database, keyed by county identifiers\.
+
+```csharp
+protected System.Threading.Tasks.Task<bool> ExecuteAsync(System.Collections.Generic.IEnumerable<DiGi.GIS.Classes.AddressPoint>? values, System.Collections.Generic.IEnumerable<int>? countyIds, DiGi.Core.Classes.LongProgressWrapper? longProgressWrapper, System.Threading.CancellationToken cancellationToken);
+```
+#### Parameters
+
+<a name='DiGi.GIS.WebAPI.Classes.AddressPointsPostTask.ExecuteAsync(System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.AddressPoint_,System.Collections.Generic.IEnumerable_int_,DiGi.Core.Classes.LongProgressWrapper,System.Threading.CancellationToken).values'></a>
+
+`values` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[DiGi\.GIS\.Classes\.AddressPoint](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.classes.addresspoint 'DiGi\.GIS\.Classes\.AddressPoint')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The collection of [DiGi\.GIS\.Classes\.AddressPoint](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.classes.addresspoint 'DiGi\.GIS\.Classes\.AddressPoint') instances to post\.
+
+<a name='DiGi.GIS.WebAPI.Classes.AddressPointsPostTask.ExecuteAsync(System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.AddressPoint_,System.Collections.Generic.IEnumerable_int_,DiGi.Core.Classes.LongProgressWrapper,System.Threading.CancellationToken).countyIds'></a>
+
+`countyIds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The identifiers of the county rows the address points belong to\.
+
+<a name='DiGi.GIS.WebAPI.Classes.AddressPointsPostTask.ExecuteAsync(System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.AddressPoint_,System.Collections.Generic.IEnumerable_int_,DiGi.Core.Classes.LongProgressWrapper,System.Threading.CancellationToken).longProgressWrapper'></a>
+
+`longProgressWrapper` [DiGi\.Core\.Classes\.LongProgressWrapper](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.longprogresswrapper 'DiGi\.Core\.Classes\.LongProgressWrapper')
+
+A [DiGi\.Core\.Classes\.LongProgressWrapper](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.longprogresswrapper 'DiGi\.Core\.Classes\.LongProgressWrapper') tracking the progress of the operation\.
+
+<a name='DiGi.GIS.WebAPI.Classes.AddressPointsPostTask.ExecuteAsync(System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.AddressPoint_,System.Collections.Generic.IEnumerable_int_,DiGi.Core.Classes.LongProgressWrapper,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken') to observe for cancellation requests\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. The task result is true if all batches were posted successfully; otherwise, false\.
+
 <a name='DiGi.GIS.WebAPI.Classes.AdministrativeAreal2DController'></a>
 
 ## AdministrativeAreal2DController Class
@@ -61,7 +350,7 @@ The unique code of the administrative area\.
 
 `administrativeArealType` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[DiGi\.GIS\.PostgreSQL\.Enums\.AdministrativeArealType](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.enums.administrativearealtype 'DiGi\.GIS\.PostgreSQL\.Enums\.AdministrativeArealType')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
-The type of the administrative area\.
+The optional type of the administrative area to filter the search\. Omit to resolve the code without a type filter\.
 
 <a name='DiGi.GIS.WebAPI.Classes.AdministrativeAreal2DController.GetAdministrativeAreal2DReferenceByCodeAsync(string,System.Nullable_DiGi.GIS.PostgreSQL.Enums.AdministrativeArealType_,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -153,6 +442,9 @@ A cancellation token that can be used by other objects or threads to receive not
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 A task that represents the asynchronous operation\.
+
+### Remarks
+Use `GET referencepathsbyname?text=...` for a simpler query\-string form without the `_type` body discriminator\.
 
 <a name='DiGi.GIS.WebAPI.Classes.AdministrativeAreal2DController.GetAdministrativeAreal2DReferencePathsByNameParameterAsync(DiGi.GIS.WebAPI.Classes.AdministrativeAreal2DReferencePathsByNameParameter,System.Threading.CancellationToken)'></a>
 
@@ -306,6 +598,9 @@ A cancellation token that can be used by other objects or threads to receive not
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 A task that represents the asynchronous operation\.
+
+### Remarks
+Use `GET referencesbyname?text=...` for a simpler query\-string form without the `_type` body discriminator\.
 
 <a name='DiGi.GIS.WebAPI.Classes.AdministrativeAreal2DController.GetBoundingBox2DAsync(System.Threading.CancellationToken)'></a>
 
@@ -627,13 +922,13 @@ The Y\-coordinate of the center point of the search circle\.
 
 `radius` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
-The radius of the search circle\.
+The radius of the search circle, in metres\. Capped at [MaximumRadius](DiGi.GIS.WebAPI.Constants.md#DiGi.GIS.WebAPI.Constants.Terrain.MaximumRadius 'DiGi\.GIS\.WebAPI\.Constants\.Terrain\.MaximumRadius')\.
 
 <a name='DiGi.GIS.WebAPI.Classes.AdministrativeAreal2DController.GetItemsByCircleAsync(double,double,System.Nullable_double_,System.Nullable_double_,System.Nullable_double_,System.Nullable_DiGi.GIS.PostgreSQL.Enums.AdministrativeArealType_,System.Threading.CancellationToken).diameter'></a>
 
 `diameter` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
-The diameter of the search circle\.
+The diameter of the search circle, in metres, used only when [radius](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.AdministrativeAreal2DController.GetItemsByCircleAsync(double,double,System.Nullable_double_,System.Nullable_double_,System.Nullable_double_,System.Nullable_DiGi.GIS.PostgreSQL.Enums.AdministrativeArealType_,System.Threading.CancellationToken).radius 'DiGi\.GIS\.WebAPI\.Classes\.AdministrativeAreal2DController\.GetItemsByCircleAsync\(double, double, System\.Nullable\<double\>, System\.Nullable\<double\>, System\.Nullable\<double\>, System\.Nullable\<DiGi\.GIS\.PostgreSQL\.Enums\.AdministrativeArealType\>, System\.Threading\.CancellationToken\)\.radius') is absent\. Capped at twice [MaximumRadius](DiGi.GIS.WebAPI.Constants.md#DiGi.GIS.WebAPI.Constants.Terrain.MaximumRadius 'DiGi\.GIS\.WebAPI\.Constants\.Terrain\.MaximumRadius')\.
 
 <a name='DiGi.GIS.WebAPI.Classes.AdministrativeAreal2DController.GetItemsByCircleAsync(double,double,System.Nullable_double_,System.Nullable_double_,System.Nullable_double_,System.Nullable_DiGi.GIS.PostgreSQL.Enums.AdministrativeArealType_,System.Threading.CancellationToken).tolerance'></a>
 
@@ -788,6 +1083,66 @@ A cancellation token that can be used by other objects or threads to receive not
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 A task that represents the asynchronous operation\.
+
+<a name='DiGi.GIS.WebAPI.Classes.AdministrativeAreal2DController.GetReferencePathsByNameAsync(string,System.Threading.CancellationToken)'></a>
+
+## AdministrativeAreal2DController\.GetReferencePathsByNameAsync\(string, CancellationToken\) Method
+
+Retrieves administrative area reference paths by name as a query string\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> GetReferencePathsByNameAsync(string text, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.WebAPI.Classes.AdministrativeAreal2DController.GetReferencePathsByNameAsync(string,System.Threading.CancellationToken).text'></a>
+
+`text` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The search text used to find matching administrative area reference paths\. Required\.
+
+<a name='DiGi.GIS.WebAPI.Classes.AdministrativeAreal2DController.GetReferencePathsByNameAsync(string,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+A cancellation token that can be used by other objects or threads to receive notice of cancellation\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\.
+
+### Remarks
+Case\-insensitive substring match on the administrative area name\. Equivalent to `POST administrativeareal2Dreferencepathsbynameparameter` without the `_type` discriminator\.
+
+<a name='DiGi.GIS.WebAPI.Classes.AdministrativeAreal2DController.GetReferencesByNameAsync(string,System.Threading.CancellationToken)'></a>
+
+## AdministrativeAreal2DController\.GetReferencesByNameAsync\(string, CancellationToken\) Method
+
+Retrieves administrative area references by name as a query string\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> GetReferencesByNameAsync(string text, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.WebAPI.Classes.AdministrativeAreal2DController.GetReferencesByNameAsync(string,System.Threading.CancellationToken).text'></a>
+
+`text` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The search text used to find matching administrative area references\. Required\.
+
+<a name='DiGi.GIS.WebAPI.Classes.AdministrativeAreal2DController.GetReferencesByNameAsync(string,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+A cancellation token that can be used by other objects or threads to receive notice of cancellation\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\.
+
+### Remarks
+Case\-insensitive substring match on the administrative area name\. Equivalent to `POST administrativeareal2Dreferencesbynameparameter` without the `_type` discriminator\.
 
 <a name='DiGi.GIS.WebAPI.Classes.AdministrativeAreal2DController.GetSubCodesAsync(string,System.Threading.CancellationToken)'></a>
 
@@ -1054,6 +1409,94 @@ public AdministrativeAreal2DsPostTask(DiGi.GIS.WebAPI.Classes.GISWebAPIManager G
 
 The GIS PostgreSQL Web API manager used to handle database operations\.
 
+<a name='DiGi.GIS.WebAPI.Classes.AggregateSummariesRequestParameter'></a>
+
+## AggregateSummariesRequestParameter Class
+
+Parameter class containing options for a batch of single\-value database aggregation queries: several measures over one shared partition and filter, served in one request \(DiGi\-Organization/DiGi\.GIS\.WebAPI\#56\)\.
+
+```csharp
+public class AggregateSummariesRequestParameter : DiGi.WebAPI.Classes.Parameter
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.WebAPI\.Classes\.Parameter](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.parameter 'DiGi\.WebAPI\.Classes\.Parameter') → AggregateSummariesRequestParameter
+### Constructors
+
+<a name='DiGi.GIS.WebAPI.Classes.AggregateSummariesRequestParameter.AggregateSummariesRequestParameter()'></a>
+
+## AggregateSummariesRequestParameter\(\) Constructor
+
+Initializes a new instance of the [AggregateSummariesRequestParameter](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.AggregateSummariesRequestParameter 'DiGi\.GIS\.WebAPI\.Classes\.AggregateSummariesRequestParameter') class\.
+
+```csharp
+public AggregateSummariesRequestParameter();
+```
+
+<a name='DiGi.GIS.WebAPI.Classes.AggregateSummariesRequestParameter.AggregateSummariesRequestParameter(System.Text.Json.Nodes.JsonObject)'></a>
+
+## AggregateSummariesRequestParameter\(JsonObject\) Constructor
+
+Initializes a new instance of the [AggregateSummariesRequestParameter](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.AggregateSummariesRequestParameter 'DiGi\.GIS\.WebAPI\.Classes\.AggregateSummariesRequestParameter') class using a [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject') object\.
+
+```csharp
+public AggregateSummariesRequestParameter(System.Text.Json.Nodes.JsonObject jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.GIS.WebAPI.Classes.AggregateSummariesRequestParameter.AggregateSummariesRequestParameter(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object containing data used to initialize the parameter\.
+### Properties
+
+<a name='DiGi.GIS.WebAPI.Classes.AggregateSummariesRequestParameter.CountyId'></a>
+
+## AggregateSummariesRequestParameter\.CountyId Property
+
+Gets or sets the target partition identifier \(County ID\)\. If null, aggregation is performed across all partitions\.
+
+```csharp
+public System.Nullable<int> CountyId { get; set; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+### Example
+10365
+
+<a name='DiGi.GIS.WebAPI.Classes.AggregateSummariesRequestParameter.FilterGroup'></a>
+
+## AggregateSummariesRequestParameter\.FilterGroup Property
+
+Gets or sets the optional dynamic hierarchical filters applied to every measure\.
+
+```csharp
+public DiGi.PostgreSQL.Table.Classes.FilterGroup? FilterGroup { get; set; }
+```
+
+#### Property Value
+[DiGi\.PostgreSQL\.Table\.Classes\.FilterGroup](https://learn.microsoft.com/en-us/dotnet/api/digi.postgresql.table.classes.filtergroup 'DiGi\.PostgreSQL\.Table\.Classes\.FilterGroup')
+
+<a name='DiGi.GIS.WebAPI.Classes.AggregateSummariesRequestParameter.Measures'></a>
+
+## AggregateSummariesRequestParameter\.Measures Property
+
+Gets or sets the single\-value aggregate measures to compute, each pairing a target column with its function\.
+
+The answers arrive in this order, one value per measure; a SQL `NULL` aggregate (for example `Avg` over zero rows) is preserved as JSON `null`. Multi-value measures and histograms are not accepted here. An empty list, or a list above the cap, is refused with 400 (DiGi-Organization/DiGi.GIS.WebAPI#56).
+
+```csharp
+public System.Collections.Generic.List<DiGi.PostgreSQL.Table.Classes.AggregateMeasure> Measures { get; set; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DiGi\.PostgreSQL\.Table\.Classes\.AggregateMeasure](https://learn.microsoft.com/en-us/dotnet/api/digi.postgresql.table.classes.aggregatemeasure 'DiGi\.PostgreSQL\.Table\.Classes\.AggregateMeasure')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+### Example
+\[\{ "ColumnUniqueId": "floor\_area", "SinglevalueAggregateFunction": "Avg" \}\]
+
 <a name='DiGi.GIS.WebAPI.Classes.Building2DController'></a>
 
 ## Building2DController Class
@@ -1271,7 +1714,7 @@ The unique identifier of the administrative area 2D whose buildings are returned
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\.
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\.
 
 <a name='DiGi.GIS.WebAPI.Classes.Building2DController.GetCentroidsByAdministrativeAreal2DIdAsync(int,int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -1308,7 +1751,7 @@ An optional county code to restrict the measurement to\. When omitted every mult
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\. Defaults to 600 seconds\.
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\. Defaults to 600 seconds\.
 
 <a name='DiGi.GIS.WebAPI.Classes.Building2DController.GetCountyPartMismatchesAsync(string,int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -1319,6 +1762,43 @@ The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dot
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 A task representing the asynchronous operation, returning one entry per county part holding buildings\.
+
+<a name='DiGi.GIS.WebAPI.Classes.Building2DController.GetEstimatedCountsByCountyIdsAsync(System.Collections.Generic.List_int_,int,System.Threading.CancellationToken)'></a>
+
+## Building2DController\.GetEstimatedCountsByCountyIdsAsync\(List\<int\>, int, CancellationToken\) Method
+
+Asynchronously returns the estimated number of buildings held by each of the named county parts\.
+
+Read from the planner's row estimate of each county's `building_2d` partition, not counted: the whole country answers in one catalogue query, where an exact count reads every partition. The estimate is as fresh as the partition's last analyse, which is close enough for a coarse share such as a coverage marker and not for a figure anyone reconciles against.
+
+The values come back in the order the identifiers were given, one per identifier, so a caller pairs them up by position. A value is `null` where the part has no partition or the partition has never been analysed - an unknown, never a zero.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> GetEstimatedCountsByCountyIdsAsync(System.Collections.Generic.List<int>? countyIds, int commandTimeout=600, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.WebAPI.Classes.Building2DController.GetEstimatedCountsByCountyIdsAsync(System.Collections.Generic.List_int_,int,System.Threading.CancellationToken).countyIds'></a>
+
+`countyIds` [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+The county part identifiers, as a repeated `countyids` parameter\. At least one and at most [MaximumEstimatedCountCountyCount](DiGi.GIS.WebAPI.Constants.md#DiGi.GIS.WebAPI.Constants.Building2D.MaximumEstimatedCountCountyCount 'DiGi\.GIS\.WebAPI\.Constants\.Building2D\.MaximumEstimatedCountCountyCount')\.
+
+<a name='DiGi.GIS.WebAPI.Classes.Building2DController.GetEstimatedCountsByCountyIdsAsync(System.Collections.Generic.List_int_,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\. Defaults to 600 seconds\.
+
+<a name='DiGi.GIS.WebAPI.Classes.Building2DController.GetEstimatedCountsByCountyIdsAsync(System.Collections.Generic.List_int_,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken') to observe for cancellation requests\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. 200 with one estimate or `null` per identifier, 400 for invalid parameters, 503 on a transient database failure, or 500 when the estimates could not be read\.
 
 <a name='DiGi.GIS.WebAPI.Classes.Building2DController.GetItemByIdAsync(long,System.Nullable_int_,System.Threading.CancellationToken)'></a>
 
@@ -1530,13 +2010,13 @@ The Y\-coordinate of the center of the circle\.
 
 `radius` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
-The radius of the search circle\.
+The radius of the search circle, in metres\. Capped at [MaximumRadius](DiGi.GIS.WebAPI.Constants.md#DiGi.GIS.WebAPI.Constants.Terrain.MaximumRadius 'DiGi\.GIS\.WebAPI\.Constants\.Terrain\.MaximumRadius')\.
 
 <a name='DiGi.GIS.WebAPI.Classes.Building2DController.GetItemsByCircleAsync(double,double,System.Nullable_double_,System.Nullable_double_,System.Nullable_double_,System.Threading.CancellationToken).diameter'></a>
 
 `diameter` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
-The diameter of the search circle\.
+The diameter of the search circle, in metres, used only when [radius](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.Building2DController.GetItemsByCircleAsync(double,double,System.Nullable_double_,System.Nullable_double_,System.Nullable_double_,System.Threading.CancellationToken).radius 'DiGi\.GIS\.WebAPI\.Classes\.Building2DController\.GetItemsByCircleAsync\(double, double, System\.Nullable\<double\>, System\.Nullable\<double\>, System\.Nullable\<double\>, System\.Threading\.CancellationToken\)\.radius') is absent\. Capped at twice [MaximumRadius](DiGi.GIS.WebAPI.Constants.md#DiGi.GIS.WebAPI.Constants.Terrain.MaximumRadius 'DiGi\.GIS\.WebAPI\.Constants\.Terrain\.MaximumRadius')\.
 
 <a name='DiGi.GIS.WebAPI.Classes.Building2DController.GetItemsByCircleAsync(double,double,System.Nullable_double_,System.Nullable_double_,System.Nullable_double_,System.Threading.CancellationToken).tolerance'></a>
 
@@ -1639,7 +2119,7 @@ The unique identifier of the administrative area 2D used to filter the building 
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\.
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\.
 
 <a name='DiGi.GIS.WebAPI.Classes.Building2DController.GetPoint2DsByAdministrativeAreal2DIdAsync(int,int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -1705,7 +2185,7 @@ The maximum number of duplicate references to return\. Defaults to 100\.
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\. Defaults to 600 seconds\.
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\. Defaults to 600 seconds\.
 
 <a name='DiGi.GIS.WebAPI.Classes.Building2DController.GetReferenceDuplicatesAsync(int,int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -1744,7 +2224,7 @@ The optional unique identifier of the subdivision used to further filter the bui
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\. Defaults to 600 seconds\.
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\. Defaults to 600 seconds\.
 
 <a name='DiGi.GIS.WebAPI.Classes.Building2DController.GetReferencesByCountyIdAsync(int,System.Nullable_int_,int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -1771,7 +2251,7 @@ public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> GetRe
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\. Defaults to 600 seconds\.
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\. Defaults to 600 seconds\.
 
 <a name='DiGi.GIS.WebAPI.Classes.Building2DController.GetReferenceUniquenessSummaryAsync(int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -2297,7 +2777,7 @@ A boolean value indicating whether to run an analysis operation before fetching 
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\. Defaults to 600 seconds\.
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\. Defaults to 600 seconds\.
 
 <a name='DiGi.GIS.WebAPI.Classes.BuildingController.GetCountAsync(System.Nullable_int_,bool,bool,int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -2307,7 +2787,7 @@ The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dot
 
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
-An [Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult') containing the row count as a long integer, 204 NoContent when the partition exists but is unanalysed, or 404 NotFound when the county partition does not exist\.
+An [Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult') containing the row count as a long integer, 0 for a county part that has no partition \(it holds no rows\), 204 NoContent when the partition exists but is unanalysed, or 404 NotFound when [countyId](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.BuildingController.GetCountAsync(System.Nullable_int_,bool,bool,int,System.Threading.CancellationToken).countyId 'DiGi\.GIS\.WebAPI\.Classes\.BuildingController\.GetCountAsync\(System\.Nullable\<int\>, bool, bool, int, System\.Threading\.CancellationToken\)\.countyId') is not a county part\.
 
 <a name='DiGi.GIS.WebAPI.Classes.BuildingController.GetItemByLatestCreatedAtAsync(System.Nullable_int_,System.Threading.CancellationToken)'></a>
 
@@ -2611,6 +3091,24 @@ public System.Collections.Generic.List<string>? ColumnUniqueIds { get; set; }
 #### Property Value
 [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
 
+<a name='DiGi.GIS.WebAPI.Classes.BuildingDataByFilterGroupParameter.CountyId'></a>
+
+## BuildingDataByFilterGroupParameter\.CountyId Property
+
+Gets or sets the county partition to read; `null` reads across all partitions\.
+
+The table is partitioned by `county_id`. Omitting this (and not filtering `county_id` in [FilterGroup](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.BuildingDataByFilterGroupParameter.FilterGroup 'DiGi\.GIS\.WebAPI\.Classes\.BuildingDataByFilterGroupParameter\.FilterGroup')) makes the read span every partition of the national table; supply it unless a cross-partition read is intended.
+
+```csharp
+public System.Nullable<int> CountyId { get; set; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+### Example
+10365
+
 <a name='DiGi.GIS.WebAPI.Classes.BuildingDataByFilterGroupParameter.FilterGroup'></a>
 
 ## BuildingDataByFilterGroupParameter\.FilterGroup Property
@@ -2817,7 +3315,7 @@ Gets or sets the unique identifiers of the columns \(Column\.UniqueId\)\. All co
 Required if performance is a concern and the column unique identifiers are available; otherwise, the column unique identifiers will be determined by the building data PostgreSQL converter\.
 
 ```csharp
-public System.Collections.Generic.IEnumerable<string> ColumnUniqueIds { get; set; }
+public System.Collections.Generic.IEnumerable<string>? ColumnUniqueIds { get; set; }
 ```
 
 #### Property Value
@@ -2916,7 +3414,7 @@ Gets or sets the unique identifiers of the columns \(Column\.UniqueId\)\. All co
 Required if performance is a concern and the column unique identifiers are available; otherwise, the column unique identifiers will be determined by the building data PostgreSQL converter\.
 
 ```csharp
-public System.Collections.Generic.IEnumerable<string> ColumnUniqueIds { get; set; }
+public System.Collections.Generic.IEnumerable<string>? ColumnUniqueIds { get; set; }
 ```
 
 #### Property Value
@@ -3002,6 +3500,43 @@ private const int referenceCount_Maximum = 10000;
 [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 ### Methods
 
+<a name='DiGi.GIS.WebAPI.Classes.BuildingDataController.GetAggregateSummariesAsync(DiGi.GIS.WebAPI.Classes.AggregateSummariesRequestParameter,int,System.Threading.CancellationToken)'></a>
+
+## BuildingDataController\.GetAggregateSummariesAsync\(AggregateSummariesRequestParameter, int, CancellationToken\) Method
+
+Computes several single\-value aggregate measures \- different columns, different functions \- over one shared partition and filter in one request, served as one database command on one connection \(DiGi\-Organization/DiGi\.GIS\.WebAPI\#56\)\.
+
+The answers arrive as a JSON array in the request's measure order; a SQL `NULL` aggregate (for example `Avg` over zero rows) is preserved as JSON `null`. An empty `Measures` list, a list above the cap of [MaximumAggregateSummariesMeasureCount](DiGi.GIS.WebAPI.Constants.md#DiGi.GIS.WebAPI.Constants.BuildingData.MaximumAggregateSummariesMeasureCount 'DiGi\.GIS\.WebAPI\.Constants\.BuildingData\.MaximumAggregateSummariesMeasureCount'), or a measure naming a column the stored table does not hold is refused with 400 - a measure failure answers the whole request, never a partial result (DiGi-Organization/DiGi.GIS.WebAPI#56).
+
+Out of scope by design: per-measure filters, multi-value measures (`SplitValueDistribution`, `SplitDistinctCount`) and histograms (DiGi-Organization/DiGi.GIS.WebAPI#56).
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> GetAggregateSummariesAsync(DiGi.GIS.WebAPI.Classes.AggregateSummariesRequestParameter aggregateSummariesRequestParameter, int commandTimeout=600, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.WebAPI.Classes.BuildingDataController.GetAggregateSummariesAsync(DiGi.GIS.WebAPI.Classes.AggregateSummariesRequestParameter,int,System.Threading.CancellationToken).aggregateSummariesRequestParameter'></a>
+
+`aggregateSummariesRequestParameter` [AggregateSummariesRequestParameter](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.AggregateSummariesRequestParameter 'DiGi\.GIS\.WebAPI\.Classes\.AggregateSummariesRequestParameter')
+
+The parameter containing the shared county identifier, the shared filter, and the ordered list of measures\.
+
+<a name='DiGi.GIS.WebAPI.Classes.BuildingDataController.GetAggregateSummariesAsync(DiGi.GIS.WebAPI.Classes.AggregateSummariesRequestParameter,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\.
+
+<a name='DiGi.GIS.WebAPI.Classes.BuildingDataController.GetAggregateSummariesAsync(DiGi.GIS.WebAPI.Classes.AggregateSummariesRequestParameter,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken') to observe while waiting for the task to complete\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task representing the asynchronous operation, returning the measures as a JSON array in request order\.
+
 <a name='DiGi.GIS.WebAPI.Classes.BuildingDataController.GetCategoriesAsync(int,System.Threading.CancellationToken)'></a>
 
 ## BuildingDataController\.GetCategoriesAsync\(int, CancellationToken\) Method
@@ -3017,7 +3552,7 @@ public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> GetCa
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\.
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\.
 
 <a name='DiGi.GIS.WebAPI.Classes.BuildingDataController.GetCategoriesAsync(int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -3050,7 +3585,7 @@ An optional list of category names to filter the column references by\.
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\.
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\.
 
 <a name='DiGi.GIS.WebAPI.Classes.BuildingDataController.GetColumnReferencesAsync(System.Collections.Generic.List_string_,int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -3077,7 +3612,7 @@ public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> GetCo
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\.
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\.
 
 <a name='DiGi.GIS.WebAPI.Classes.BuildingDataController.GetColumnsAsync(int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -3110,7 +3645,7 @@ An optional list of category names to filter the columns by\. If null, the filte
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\.
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\.
 
 <a name='DiGi.GIS.WebAPI.Classes.BuildingDataController.GetColumnsByCategoriesAsync(System.Collections.Generic.List_string_,int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -3143,7 +3678,7 @@ The parameter containing the categories for querying columns\.
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\.
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\.
 
 <a name='DiGi.GIS.WebAPI.Classes.BuildingDataController.GetColumnsByCategoriesParameterAsync(DiGi.GIS.WebAPI.Classes.ColumnsByCategoriesParameter,int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -3176,7 +3711,7 @@ An optional list of category names used to filter the column references\.
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\.
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\.
 
 <a name='DiGi.GIS.WebAPI.Classes.BuildingDataController.GetColumnUniqueIdsAsync(System.Collections.Generic.List_string_,int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -3188,13 +3723,58 @@ The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dot
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 A task that represents the asynchronous operation\.
 
+<a name='DiGi.GIS.WebAPI.Classes.BuildingDataController.GetCountByAdministrativeAreal2DIdAsync(DiGi.GIS.WebAPI.Classes.BuildingDataCountByAdministrativeAreal2DIdParameter,int,System.Threading.CancellationToken)'></a>
+
+## BuildingDataController\.GetCountByAdministrativeAreal2DIdAsync\(BuildingDataCountByAdministrativeAreal2DIdParameter, int, CancellationToken\) Method
+
+Asynchronously counts the building data rows of an administrative area, optionally narrowed by a dynamic hierarchical filter group, in one call\.
+
+An invalid filter column, or a filter value the column's type cannot convert, is refused with 400 Bad Request naming the offending column and, where known, the operator (DiGi-Organization/DiGi.GIS.WebAPI#54).
+
+Resolution: (1) the area reference is read by id, and a missing one answers 404. (2) An area <b>above</b> the Subdivision level (Country, Voivodeship, County, Municipality) is resolved to its Subdivision children, grouped by the county partition they sit in. (3) An area that <b>is</b> a Subdivision is counted by membership, `subdivision_id = id`. (4) Per distinct county - the `building_data` partition key - one count runs with `subdivision_id IN (that county's subdivisions)` plus the caller's filters, and the counts are <b>summed</b>. The counties are counted strictly one after another, never in parallel, because concurrent requests exhaust the Npgsql pool and turn healthy endpoints into 500s. (5) An area above the Subdivision level that resolves to no Subdivision answers 204.
+
+Duration (measured 2026-10-14 on the estate; figures are measurements, not guarantees): a single county area returns in under a second; a voivodeship (typically 10–20 counties) takes roughly 1–3 minutes; a country-level area spans 400+ counties and exceeds normal client timeouts. `commandtimeout` applies per command, not per request: each sequential per-county count gets its own timeout, so total wall-clock can approach `N × commandtimeout` in the worst case.
+
+What the count is not. `subdivision_id` files a building under its <b>smallest</b> containing subdivision and the Subdivision layer nests, so for a nested Subdivision (a district whose neighbourhoods are also subdivisions) the count covers only the buildings filed under that exact id and undercounts the district (DiGi.GIS.PostgreSQL#75, #77); a polygon-based count is a follow-up. Rows with `subdivision_id IS NULL` are excluded, so the count of an area is not the count of every building inside its polygon. A building filed in a county partition other than the one its subdivision belongs to (a subdivision of a neighbouring county) is not reached, because each county is counted with only its own subdivisions.
+
+An unfiltered body is valid (`FilterGroup` omitted counts every building the area resolves to). At most [MaximumAdministrativeAreal2DCountyCount](DiGi.GIS.WebAPI.Constants.md#DiGi.GIS.WebAPI.Constants.BuildingData.MaximumAdministrativeAreal2DCountyCount 'DiGi\.GIS\.WebAPI\.Constants\.BuildingData\.MaximumAdministrativeAreal2DCountyCount') distinct counties are iterated; an area spanning more answers 400 naming that limit and nothing is counted. 204 means <b>the resolution found no subdivision to filter by - not evidence that the area holds no buildings</b>. 404 means the area does not exist, or no connection could be built, or a filter column could not be resolved. A filter value that cannot be converted to its column's type answers 400.
+
+A client that sends the same `In` filter shape as a JSON array is subject to DiGi-Organization/DiGi.PostgreSQL#10; this endpoint builds its own subdivision list server-side and does not depend on that fix.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> GetCountByAdministrativeAreal2DIdAsync(DiGi.GIS.WebAPI.Classes.BuildingDataCountByAdministrativeAreal2DIdParameter parameter, int commandTimeout=600, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.WebAPI.Classes.BuildingDataController.GetCountByAdministrativeAreal2DIdAsync(DiGi.GIS.WebAPI.Classes.BuildingDataCountByAdministrativeAreal2DIdParameter,int,System.Threading.CancellationToken).parameter'></a>
+
+`parameter` [BuildingDataCountByAdministrativeAreal2DIdParameter](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.BuildingDataCountByAdministrativeAreal2DIdParameter 'DiGi\.GIS\.WebAPI\.Classes\.BuildingDataCountByAdministrativeAreal2DIdParameter')
+
+The parameter containing the administrative area identifier and the optional dynamic hierarchical filters\.
+
+<a name='DiGi.GIS.WebAPI.Classes.BuildingDataController.GetCountByAdministrativeAreal2DIdAsync(DiGi.GIS.WebAPI.Classes.BuildingDataCountByAdministrativeAreal2DIdParameter,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds for the execution of each command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\.
+
+<a name='DiGi.GIS.WebAPI.Classes.BuildingDataController.GetCountByAdministrativeAreal2DIdAsync(DiGi.GIS.WebAPI.Classes.BuildingDataCountByAdministrativeAreal2DIdParameter,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken') to observe while waiting for the task to complete\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+An [Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult') carrying the count as a bare JSON integer, 204 NoContent when no subdivision was found, 404 NotFound, or 400/503/500 on the guarded and failure paths\.
+
 <a name='DiGi.GIS.WebAPI.Classes.BuildingDataController.GetCountByCountyIdAsync(int,bool,bool,int,System.Threading.CancellationToken)'></a>
 
 ## BuildingDataController\.GetCountByCountyIdAsync\(int, bool, bool, int, CancellationToken\) Method
 
 Asynchronously retrieves the number of building data rows stored for one county\.
 
-The cheapest question that can be asked of the table, and the one that separates a county no run has reached from one a run reached and wrote nothing for.
+The cheapest question that can be asked of the table. A county part that holds no rows answers 0, the same as `coveragebycountyid`; only an identifier that is not a county part answers 404.
 
 ```csharp
 public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> GetCountByCountyIdAsync(int countyId, bool estimated=false, bool analyze=false, int commandTimeout=600, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
@@ -3223,7 +3803,7 @@ A boolean value indicating whether to perform an ANALYZE operation before readin
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\. Defaults to 600 seconds\.
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\. Defaults to 600 seconds\.
 
 <a name='DiGi.GIS.WebAPI.Classes.BuildingDataController.GetCountByCountyIdAsync(int,bool,bool,int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -3233,7 +3813,48 @@ The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dot
 
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
-An [Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult') carrying the count, 204 NoContent when the partition exists but is unanalysed, or 404 NotFound when the county has no partition\.
+An [Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult') carrying the count, 0 for a county part that has no partition \(it holds no rows\), 204 NoContent when the partition exists but is unanalysed, or 404 NotFound when the identifier is not a county part\.
+
+<a name='DiGi.GIS.WebAPI.Classes.BuildingDataController.GetCountByFilterGroupAsync(DiGi.GIS.WebAPI.Classes.BuildingDataCountByFilterGroupParameter,int,System.Threading.CancellationToken)'></a>
+
+## BuildingDataController\.GetCountByFilterGroupAsync\(BuildingDataCountByFilterGroupParameter, int, CancellationToken\) Method
+
+Asynchronously counts the building data rows of a county partition, or of the whole table, matching an optional dynamic hierarchical filter group\.
+
+The table is partitioned by `county_id`. Supply [CountyId](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.BuildingDataCountByFilterGroupParameter.CountyId 'DiGi\.GIS\.WebAPI\.Classes\.BuildingDataCountByFilterGroupParameter\.CountyId') to scope the read to one county partition; omitting it (and not filtering `county_id` in the filter group) makes the read span every partition of the national table, which is the cost of an unscoped cross-partition read. Measured 2026-10-14 on the estate: with a `CountyId` the count returns in 0.1 s; without one it exceeds 300 s (client timeout). The sibling `GET countbycountyid` refuses an unscoped request with 400 (`[BindRequired]`); this endpoint accepts it. Figures are measurements, not guarantees.
+
+The answer is a bare JSON integer: the `COUNT(*)` of the scope, so it does not depend on any column being non-null and it never needs the magic `reference` column or an aggregate function. A `null` or empty filter group counts the whole partition scope; a filter that matches nothing answers `0` with a `200`, not an error status.
+
+An invalid filter column, or a filter value the column's type cannot convert, is refused with 400 Bad Request naming the offending column and, where known, the operator (DiGi-Organization/DiGi.GIS.WebAPI#54).
+
+De-duplication across county parts is a separate concern (`referenceuniquenesssummary`) and is not applied here.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> GetCountByFilterGroupAsync(DiGi.GIS.WebAPI.Classes.BuildingDataCountByFilterGroupParameter parameter, int commandTimeout=600, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.WebAPI.Classes.BuildingDataController.GetCountByFilterGroupAsync(DiGi.GIS.WebAPI.Classes.BuildingDataCountByFilterGroupParameter,int,System.Threading.CancellationToken).parameter'></a>
+
+`parameter` [BuildingDataCountByFilterGroupParameter](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.BuildingDataCountByFilterGroupParameter 'DiGi\.GIS\.WebAPI\.Classes\.BuildingDataCountByFilterGroupParameter')
+
+The parameter containing the optional partition \(county\) and the optional dynamic hierarchical filters\.
+
+<a name='DiGi.GIS.WebAPI.Classes.BuildingDataController.GetCountByFilterGroupAsync(DiGi.GIS.WebAPI.Classes.BuildingDataCountByFilterGroupParameter,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\.
+
+<a name='DiGi.GIS.WebAPI.Classes.BuildingDataController.GetCountByFilterGroupAsync(DiGi.GIS.WebAPI.Classes.BuildingDataCountByFilterGroupParameter,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken') to observe while waiting for the task to complete\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+An [Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult') carrying the count as a bare JSON integer, 404 NotFound when no connection could be built or a filter column could not be resolved, or 400/503/500 on the guarded and failure paths\.
 
 <a name='DiGi.GIS.WebAPI.Classes.BuildingDataController.GetCountyIdsByReferenceAsync(string,int,System.Threading.CancellationToken)'></a>
 
@@ -3258,7 +3879,7 @@ The building reference to look up\.
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\. Defaults to 600 seconds\.
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\. Defaults to 600 seconds\.
 
 <a name='DiGi.GIS.WebAPI.Classes.BuildingDataController.GetCountyIdsByReferenceAsync(string,int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -3295,7 +3916,7 @@ The identifier of the county to measure\.
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\. Defaults to 600 seconds\.
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\. Defaults to 600 seconds\.
 
 <a name='DiGi.GIS.WebAPI.Classes.BuildingDataController.GetCoverageByCountyIdAsync(int,int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -3330,7 +3951,7 @@ The maximum number of references to return\. Defaults to 100\.
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\. Defaults to 600 seconds\.
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\. Defaults to 600 seconds\.
 
 <a name='DiGi.GIS.WebAPI.Classes.BuildingDataController.GetDuplicateReferencesAsync(int,int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -3348,7 +3969,9 @@ An [Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us
 
 Generates a value range distribution histogram for a specific building data column inside a county partition, applying optional dynamic filters\.
 
-Each row of the answer is one bucket - `{bucket, rangeStart, rangeEnd, count}`, the actual minimum and maximum of the values the bucket holds and their count. The buckets are of equal value width unless the body asks for [DiGi\.PostgreSQL\.Table\.Enums\.HistogramBucketing\.EqualCount](https://learn.microsoft.com/en-us/dotnet/api/digi.postgresql.table.enums.histogrambucketing.equalcount 'DiGi\.PostgreSQL\.Table\.Enums\.HistogramBucketing\.EqualCount') (`HistogramBucketing: 1`), which gives every bucket the same number of rows and keeps a skewed column's resolution where its rows are (ZiolkowskiJakub/DiGi.GIS.WebAPI#35).
+Each row of the answer is one bucket - `{bucket, rangeStart, rangeEnd, count}`, the actual minimum and maximum of the values the bucket holds and their count. The buckets are of equal value width unless the body asks for [DiGi\.PostgreSQL\.Table\.Enums\.HistogramBucketing\.EqualCount](https://learn.microsoft.com/en-us/dotnet/api/digi.postgresql.table.enums.histogrambucketing.equalcount 'DiGi\.PostgreSQL\.Table\.Enums\.HistogramBucketing\.EqualCount') (`HistogramBucketing: 1`), which gives every bucket the same number of rows and keeps a skewed column's resolution where its rows are (DiGi-Organization/DiGi.GIS.WebAPI#35).
+
+An invalid target or filter column, or a filter value the column's type cannot convert, is refused with 400 Bad Request naming the offending column and, where known, the operator. A scope that holds no non-NULL values keeps its documented 404 empty answer (DiGi-Organization/DiGi.GIS.WebAPI#54).
 
 ```csharp
 public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> GetHistogramSummaryAsync(DiGi.GIS.WebAPI.Classes.HistogramRequestParameter histogramRequestParameter, int commandTimeout=600, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
@@ -3365,7 +3988,7 @@ The parameter containing the target column, county identifier, desired bucket co
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\.
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\.
 
 <a name='DiGi.GIS.WebAPI.Classes.BuildingDataController.GetHistogramSummaryAsync(DiGi.GIS.WebAPI.Classes.HistogramRequestParameter,int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -3383,6 +4006,14 @@ A task representing the asynchronous operation, returning the histogram bucket l
 
 Computes multi\-value statistical summaries \(SplitDistinctCount, SplitValueDistribution\) on a partition column\.
 
+An invalid target or filter column, or a filter value the column's type cannot convert, is refused with 400 Bad Request naming the offending column and, where known, the operator (DiGi-Organization/DiGi.GIS.WebAPI#54).
+
+Group-by count: `SplitValueDistribution` (`multivalueAggregateFunction = 1`) on a single-value column returns one `{ "item", "count" }` object per distinct value, ordered `count` descending. Worked example (2026-10-12, partition `countyId 53477`, gmina Łomianki): `columnUniqueId "municipality_name"` answers `[{ "item": "Łomianki", "count": 10502 }, { "item": "Stare Babice", "count": 7976 }, …]`.
+
+The result is capped at 1000 groups plus one trailing truncation-marker row (drop the last element when the array is that long). A non-text column is cast to its text form and distributed over it, so a boolean such as `is_residential` yields `true`/`false` items rather than a failure (DiGi-Organization/DiGi.PostgreSQL#11).
+
+`SplitDistinctCount` (`multivalueAggregateFunction = 0`) counts the distinct split sub-items instead of returning them. For the plain distinct-value list (no split, no count), use `uniquevalues`.
+
 ```csharp
 public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> GetMultivalueAggregateSummaryAsync(DiGi.GIS.WebAPI.Classes.MultivalueAggregateRequestParameter multivalueAggregateRequestParameter, int commandTimeout=600, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
 ```
@@ -3398,7 +4029,7 @@ The parameter containing target column, multi\-value aggregate function, county 
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\.
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\.
 
 <a name='DiGi.GIS.WebAPI.Classes.BuildingDataController.GetMultivalueAggregateSummaryAsync(DiGi.GIS.WebAPI.Classes.MultivalueAggregateRequestParameter,int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -3416,6 +4047,12 @@ A task representing the asynchronous operation, returning the aggregate result a
 
 Computes single\-value statistical summaries \(Avg, Sum, Min, Max, Count, DistinctCount\) on a partition column\.
 
+An invalid target or filter column, or a filter value the column's type cannot convert, is refused with 400 Bad Request naming the offending column and, where known, the operator; a valid filter that matches nothing keeps its 200 empty aggregate (DiGi-Organization/DiGi.GIS.WebAPI#54).
+
+Row count: to count the matching rows, set `columnUniqueId "reference"` and `singlevalueAggregateFunction 4` (`Count`) - `reference` is the always-present column and `Count` tallies the non-null rows, so the pair is the plain "how many rows" recipe. `singlevalueAggregateFunction` values: 0 `Avg` (mean of a numeric column), 1 `Sum` (total), 2 `Min`, 3 `Max`, 4 `Count` (non-null row count), 5 `DistinctCount` (unique values).
+
+Count with a filter - "residential buildings over 100 m² in gmina Łomianki" (2026-10-12, partition `countyId 53477`): `{ "columnUniqueId": "reference", "singlevalueAggregateFunction": 4, "countyId": 53477, "filterGroup": { "logicalOperator": 0, "filterConditions": [ { "columnUniqueId": "is_residential", "filterOperator": 0, "value": true }, { "columnUniqueId": "floor_area", "filterOperator": 2, "value": 100 } ] } }` answers `6798` (unfiltered anchor `13719`; DiGi-Organization/DiGi.GIS.WebAPI#53).
+
 ```csharp
 public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> GetSinglevalueAggregateSummaryAsync(DiGi.GIS.WebAPI.Classes.SinglevalueAggregateRequestParameter singlevalueAggregateRequestParameter, int commandTimeout=600, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
 ```
@@ -3431,7 +4068,7 @@ The parameter containing target column, single\-value aggregate function, and co
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\.
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\.
 
 <a name='DiGi.GIS.WebAPI.Classes.BuildingDataController.GetSinglevalueAggregateSummaryAsync(DiGi.GIS.WebAPI.Classes.SinglevalueAggregateRequestParameter,int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -3470,7 +4107,7 @@ The parameter containing paging options, including column projections, county id
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\.
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\.
 
 <a name='DiGi.GIS.WebAPI.Classes.BuildingDataController.GetTableByBuildingDataByPagingParameterAsync(DiGi.GIS.WebAPI.Classes.BuildingDataByPagingParameter,int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -3503,7 +4140,7 @@ The parameter containing references for querying building data, including column
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\.
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\.
 
 <a name='DiGi.GIS.WebAPI.Classes.BuildingDataController.GetTableByBuildingDataByReferencesParameterAsync(DiGi.GIS.WebAPI.Classes.BuildingDataByReferencesParameter,int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -3513,7 +4150,7 @@ The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dot
 
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
-An [Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult') representing the result of the operation, typically containing a [DiGi\.PostgreSQL\.Table\.Classes\.Table](https://learn.microsoft.com/en-us/dotnet/api/digi.postgresql.table.classes.table 'DiGi\.PostgreSQL\.Table\.Classes\.Table') if found\.
+An [Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult') representing the result of the operation, typically containing a [DiGi\.Core\.IO\.Table\.Classes\.Table](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.table.classes.table 'DiGi\.Core\.IO\.Table\.Classes\.Table') if found\.
 
 <a name='DiGi.GIS.WebAPI.Classes.BuildingDataController.GetTableByBuildingDataBySubdivisionIdsParameterAsync(DiGi.GIS.WebAPI.Classes.BuildingDataBySubdivisionIdsParameter,int,System.Threading.CancellationToken)'></a>
 
@@ -3536,7 +4173,7 @@ The parameter containing the subdivision IDs and optional column unique identifi
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\.
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\.
 
 <a name='DiGi.GIS.WebAPI.Classes.BuildingDataController.GetTableByBuildingDataBySubdivisionIdsParameterAsync(DiGi.GIS.WebAPI.Classes.BuildingDataBySubdivisionIdsParameter,int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -3554,6 +4191,12 @@ A task that represents the asynchronous operation\.
 
 Retrieves a building data table filtered by the specified dynamic hierarchical filters\.
 
+The table is partitioned by `county_id`. Supply [CountyId](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.BuildingDataByFilterGroupParameter.CountyId 'DiGi\.GIS\.WebAPI\.Classes\.BuildingDataByFilterGroupParameter\.CountyId') to scope the read to one county partition; omitting it (and not filtering `county_id` in the filter group) makes the read span every partition of the national table, which is the cost of an unscoped cross-partition read. A caller `county_id` condition in the filter group is left as-is and the `CountyId` condition is ANDed with it, so a conflicting pair answers empty.
+
+An invalid filter column, or a filter value the column's type cannot convert, is refused with 400 Bad Request naming the offending column and, where known, the operator (DiGi-Organization/DiGi.GIS.WebAPI#54).
+
+Per-operator value shapes: each `FilterCondition`'s `Value` takes a scalar for the comparison operators, a JSON array for `In`/`NotIn`, and a case-insensitive substring for `Contains`; an unconvertible value is refused with 400 (see `FilterCondition.Value` for the full contract; DiGi-Organization/DiGi.PostgreSQL#13).
+
 ```csharp
 public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> GetTableByFilterGroupAsync(DiGi.GIS.WebAPI.Classes.BuildingDataByFilterGroupParameter buildingDataByFilterGroupParameter, int commandTimeout=600, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
 ```
@@ -3563,13 +4206,13 @@ public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> GetTa
 
 `buildingDataByFilterGroupParameter` [BuildingDataByFilterGroupParameter](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.BuildingDataByFilterGroupParameter 'DiGi\.GIS\.WebAPI\.Classes\.BuildingDataByFilterGroupParameter')
 
-The parameter containing the dynamic filter group and optional column unique identifiers\.
+The parameter containing the dynamic filter group, the optional county partition, and the optional column unique identifiers\.
 
 <a name='DiGi.GIS.WebAPI.Classes.BuildingDataController.GetTableByFilterGroupAsync(DiGi.GIS.WebAPI.Classes.BuildingDataByFilterGroupParameter,int,System.Threading.CancellationToken).commandTimeout'></a>
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\.
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\.
 
 <a name='DiGi.GIS.WebAPI.Classes.BuildingDataController.GetTableByFilterGroupAsync(DiGi.GIS.WebAPI.Classes.BuildingDataByFilterGroupParameter,int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -3608,7 +4251,7 @@ The unique identifier of the county for which building belongs to\.
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\.
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\.
 
 <a name='DiGi.GIS.WebAPI.Classes.BuildingDataController.GetTableByReferenceAsync(string,System.Nullable_int_,int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -3625,6 +4268,8 @@ A task representing the asynchronous operation, returning the populated filtered
 ## BuildingDataController\.GetUniqueValuesAsync\(string, Nullable\<int\>, int, CancellationToken\) Method
 
 Retrieves unique values for a specified column unique identifier and an optional county identifier\.
+
+An invalid column, or a filter value the column's type cannot convert, is refused with 400 Bad Request naming the offending column and, where known, the operator; a scope that holds nothing keeps its documented 404 empty answer (DiGi-Organization/DiGi.GIS.WebAPI#54).
 
 ```csharp
 public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> GetUniqueValuesAsync(string columnUniqueId, System.Nullable<int> countyId=null, int commandTimeout=90, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
@@ -3647,7 +4292,7 @@ The optional integer identifier of the county used to filter the results\.
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\. Defaults to 90 seconds; a national \(unfiltered\) unique\-values scan runs well past that and should pass `commandtimeout=600` explicitly\.
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\. Defaults to 90 seconds; a national \(unfiltered\) unique\-values scan runs well past that and should pass `commandtimeout=600` explicitly\.
 
 <a name='DiGi.GIS.WebAPI.Classes.BuildingDataController.GetUniqueValuesAsync(string,System.Nullable_int_,int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -3665,6 +4310,8 @@ A task that represents the asynchronous operation\.
 
 Retrieves unique values for a given [UniqueValuesByColumnUniqueIdParameter](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.UniqueValuesByColumnUniqueIdParameter 'DiGi\.GIS\.WebAPI\.Classes\.UniqueValuesByColumnUniqueIdParameter') \(column unique id and optionally county id\), applying optional dynamic filters\.
 
+An invalid column, or a filter value the column's type cannot convert, is refused with 400 Bad Request naming the offending column and, where known, the operator; a scope that holds nothing keeps its documented 404 empty answer (DiGi-Organization/DiGi.GIS.WebAPI#54).
+
 ```csharp
 public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> GetUniqueValuesByColumnUniqueIdParameterAsync(DiGi.GIS.WebAPI.Classes.UniqueValuesByColumnUniqueIdParameter uniqueValuesByColumnUniqueIdParameter, int commandTimeout=90, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
 ```
@@ -3680,7 +4327,7 @@ The parameter containing the column unique identifier, optional county identifie
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\. Defaults to 90 seconds; a national \(unfiltered\) unique\-values scan runs well past that and should pass `commandtimeout=600` explicitly\.
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\. Defaults to 90 seconds; a national \(unfiltered\) unique\-values scan runs well past that and should pass `commandtimeout=600` explicitly\.
 
 <a name='DiGi.GIS.WebAPI.Classes.BuildingDataController.GetUniqueValuesByColumnUniqueIdParameterAsync(DiGi.GIS.WebAPI.Classes.UniqueValuesByColumnUniqueIdParameter,int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -3723,7 +4370,7 @@ The identifiers of the county rows the building data belongs to\. Normally every
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of the database command\. Defaults to 600\.
+The timeout in seconds for the execution of the database command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\. Defaults to 600\.
 
 <a name='DiGi.GIS.WebAPI.Classes.BuildingDataController.UpdateItemsByCountyIdsAsync(System.Text.Json.Nodes.JsonObject,int[],int,string,System.Threading.CancellationToken).key'></a>
 
@@ -3740,6 +4387,148 @@ The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dot
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 A task representing the asynchronous operation with an [Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult') containing an [UpdateItemsResult](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.UpdateItemsResult 'DiGi\.GIS\.WebAPI\.Classes\.UpdateItemsResult')\.
+
+<a name='DiGi.GIS.WebAPI.Classes.BuildingDataCountByAdministrativeAreal2DIdParameter'></a>
+
+## BuildingDataCountByAdministrativeAreal2DIdParameter Class
+
+Parameter class containing options for counting the building data rows of an administrative area matching an optional dynamic hierarchical filter group\.
+
+```csharp
+public class BuildingDataCountByAdministrativeAreal2DIdParameter : DiGi.WebAPI.Classes.Parameter
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.WebAPI\.Classes\.Parameter](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.parameter 'DiGi\.WebAPI\.Classes\.Parameter') → BuildingDataCountByAdministrativeAreal2DIdParameter
+### Constructors
+
+<a name='DiGi.GIS.WebAPI.Classes.BuildingDataCountByAdministrativeAreal2DIdParameter.BuildingDataCountByAdministrativeAreal2DIdParameter()'></a>
+
+## BuildingDataCountByAdministrativeAreal2DIdParameter\(\) Constructor
+
+Initializes a new instance of the [BuildingDataCountByAdministrativeAreal2DIdParameter](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.BuildingDataCountByAdministrativeAreal2DIdParameter 'DiGi\.GIS\.WebAPI\.Classes\.BuildingDataCountByAdministrativeAreal2DIdParameter') class\.
+
+```csharp
+public BuildingDataCountByAdministrativeAreal2DIdParameter();
+```
+
+<a name='DiGi.GIS.WebAPI.Classes.BuildingDataCountByAdministrativeAreal2DIdParameter.BuildingDataCountByAdministrativeAreal2DIdParameter(System.Text.Json.Nodes.JsonObject)'></a>
+
+## BuildingDataCountByAdministrativeAreal2DIdParameter\(JsonObject\) Constructor
+
+Initializes a new instance of the [BuildingDataCountByAdministrativeAreal2DIdParameter](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.BuildingDataCountByAdministrativeAreal2DIdParameter 'DiGi\.GIS\.WebAPI\.Classes\.BuildingDataCountByAdministrativeAreal2DIdParameter') class using an [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject') object\.
+
+```csharp
+public BuildingDataCountByAdministrativeAreal2DIdParameter(System.Text.Json.Nodes.JsonObject jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.GIS.WebAPI.Classes.BuildingDataCountByAdministrativeAreal2DIdParameter.BuildingDataCountByAdministrativeAreal2DIdParameter(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object containing data used to initialize the parameter\.
+### Properties
+
+<a name='DiGi.GIS.WebAPI.Classes.BuildingDataCountByAdministrativeAreal2DIdParameter.AdministrativeAreal2DId'></a>
+
+## BuildingDataCountByAdministrativeAreal2DIdParameter\.AdministrativeAreal2DId Property
+
+Gets or sets the identifier of the administrative area whose buildings are counted\.
+
+Nullable so that an omitted property is distinguishable from a legitimate value and can be refused with HTTP 400 rather than silently meaning `0`.
+
+```csharp
+public System.Nullable<int> AdministrativeAreal2DId { get; set; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+### Example
+53469
+
+<a name='DiGi.GIS.WebAPI.Classes.BuildingDataCountByAdministrativeAreal2DIdParameter.FilterGroup'></a>
+
+## BuildingDataCountByAdministrativeAreal2DIdParameter\.FilterGroup Property
+
+Gets or sets the optional dynamic hierarchical filters applied on top of the area; `null` \(or an empty group\) counts every building the area resolves to\.
+
+```csharp
+public DiGi.PostgreSQL.Table.Classes.FilterGroup? FilterGroup { get; set; }
+```
+
+#### Property Value
+[DiGi\.PostgreSQL\.Table\.Classes\.FilterGroup](https://learn.microsoft.com/en-us/dotnet/api/digi.postgresql.table.classes.filtergroup 'DiGi\.PostgreSQL\.Table\.Classes\.FilterGroup')
+
+<a name='DiGi.GIS.WebAPI.Classes.BuildingDataCountByFilterGroupParameter'></a>
+
+## BuildingDataCountByFilterGroupParameter Class
+
+Parameter class containing options for counting building data rows matching an optional dynamic hierarchical filter group\.
+
+```csharp
+public class BuildingDataCountByFilterGroupParameter : DiGi.WebAPI.Classes.Parameter
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.WebAPI\.Classes\.Parameter](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.parameter 'DiGi\.WebAPI\.Classes\.Parameter') → BuildingDataCountByFilterGroupParameter
+### Constructors
+
+<a name='DiGi.GIS.WebAPI.Classes.BuildingDataCountByFilterGroupParameter.BuildingDataCountByFilterGroupParameter()'></a>
+
+## BuildingDataCountByFilterGroupParameter\(\) Constructor
+
+Initializes a new instance of the [BuildingDataCountByFilterGroupParameter](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.BuildingDataCountByFilterGroupParameter 'DiGi\.GIS\.WebAPI\.Classes\.BuildingDataCountByFilterGroupParameter') class\.
+
+```csharp
+public BuildingDataCountByFilterGroupParameter();
+```
+
+<a name='DiGi.GIS.WebAPI.Classes.BuildingDataCountByFilterGroupParameter.BuildingDataCountByFilterGroupParameter(System.Text.Json.Nodes.JsonObject)'></a>
+
+## BuildingDataCountByFilterGroupParameter\(JsonObject\) Constructor
+
+Initializes a new instance of the [BuildingDataCountByFilterGroupParameter](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.BuildingDataCountByFilterGroupParameter 'DiGi\.GIS\.WebAPI\.Classes\.BuildingDataCountByFilterGroupParameter') class using an [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject') object\.
+
+```csharp
+public BuildingDataCountByFilterGroupParameter(System.Text.Json.Nodes.JsonObject jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.GIS.WebAPI.Classes.BuildingDataCountByFilterGroupParameter.BuildingDataCountByFilterGroupParameter(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object containing data used to initialize the parameter\.
+### Properties
+
+<a name='DiGi.GIS.WebAPI.Classes.BuildingDataCountByFilterGroupParameter.CountyId'></a>
+
+## BuildingDataCountByFilterGroupParameter\.CountyId Property
+
+Gets or sets the optional partition \(county\) to count; `null` counts across all partitions\.
+
+```csharp
+public System.Nullable<int> CountyId { get; set; }
+```
+
+#### Property Value
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+### Example
+10365
+
+<a name='DiGi.GIS.WebAPI.Classes.BuildingDataCountByFilterGroupParameter.FilterGroup'></a>
+
+## BuildingDataCountByFilterGroupParameter\.FilterGroup Property
+
+Gets or sets the optional dynamic hierarchical filters to apply prior to counting; `null` \(or an empty group\) counts the whole partition scope\.
+
+```csharp
+public DiGi.PostgreSQL.Table.Classes.FilterGroup? FilterGroup { get; set; }
+```
+
+#### Property Value
+[DiGi\.PostgreSQL\.Table\.Classes\.FilterGroup](https://learn.microsoft.com/en-us/dotnet/api/digi.postgresql.table.classes.filtergroup 'DiGi\.PostgreSQL\.Table\.Classes\.FilterGroup')
 
 <a name='DiGi.GIS.WebAPI.Classes.BuildingModelController'></a>
 
@@ -3813,7 +4602,7 @@ The identifier of the county part \(the `building_2d.county_id` value, one per p
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\. Defaults to 600 seconds\.
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\. Defaults to 600 seconds\.
 
 <a name='DiGi.GIS.WebAPI.Classes.BuildingModelController.GetCountByCountyIdAsync(int,int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -3823,7 +4612,7 @@ The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dot
 
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
-An [Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult') carrying the row count, or 404 when the county has no building model partition\.
+An [Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult') carrying the row count, 0 for a county part that has no building model partition, or 404 when the identifier is not a county part\.
 
 <a name='DiGi.GIS.WebAPI.Classes.BuildingModelController.GetItemsByCircleAsync(double,double,System.Nullable_double_,System.Nullable_double_,System.Nullable_double_,System.Threading.CancellationToken)'></a>
 
@@ -3852,13 +4641,13 @@ The Y\-coordinate of the center point of the search circle\.
 
 `radius` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
-The radius of the search circle\. This value can be null\.
+The radius of the search circle\. Either radius or diameter must be supplied; if both are supplied, radius takes precedence\.
 
 <a name='DiGi.GIS.WebAPI.Classes.BuildingModelController.GetItemsByCircleAsync(double,double,System.Nullable_double_,System.Nullable_double_,System.Nullable_double_,System.Threading.CancellationToken).diameter'></a>
 
 `diameter` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
-The diameter of the search circle\. This value can be null\.
+The diameter of the search circle\. Either radius or diameter must be supplied; if both are supplied, radius takes precedence\.
 
 <a name='DiGi.GIS.WebAPI.Classes.BuildingModelController.GetItemsByCircleAsync(double,double,System.Nullable_double_,System.Nullable_double_,System.Nullable_double_,System.Threading.CancellationToken).tolerance'></a>
 
@@ -3938,7 +4727,7 @@ The identifier of the county part \(the `building_2d.county_id` value, one per p
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\. Defaults to 600 seconds\.
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\. Defaults to 600 seconds\.
 
 <a name='DiGi.GIS.WebAPI.Classes.BuildingModelController.GetLatestCreatedAtByCountyIdAsync(int,int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -4208,6 +4997,153 @@ The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dot
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 A task that represents the asynchronous operation\. The task result is true if all batches were posted successfully; otherwise, false\.
+
+<a name='DiGi.GIS.WebAPI.Classes.BuildingSolarRadiationController'></a>
+
+## BuildingSolarRadiationController Class
+
+Serves the stored solar radiation of buildings \(`building_solar_radiation`\): a read open to every visitor, and a write that only a signed\-in user can make\.
+
+A stored result is keyed by county part, building model id, neighbour radius and solver version. Its weather members describe the stored summary, not the key, so a client compares them with its own weather source and rebuilds the summary from the stored shading factors when they differ.
+
+```csharp
+public class BuildingSolarRadiationController : DiGi.WebAPI.Classes.WebAPIController
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [Microsoft\.AspNetCore\.Mvc\.ControllerBase](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.controllerbase 'Microsoft\.AspNetCore\.Mvc\.ControllerBase') → [DiGi\.WebAPI\.Classes\.WebAPIController](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.webapicontroller 'DiGi\.WebAPI\.Classes\.WebAPIController') → BuildingSolarRadiationController
+### Constructors
+
+<a name='DiGi.GIS.WebAPI.Classes.BuildingSolarRadiationController.BuildingSolarRadiationController(DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher,DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.AdministrativeAreal2DPostgreSQLConverter,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore)'></a>
+
+## BuildingSolarRadiationController\(GISWebAPIConfigurationFileWatcher, BuildingSolarRadiationPostgreSQLConverter, Building2DPostgreSQLConverter, AdministrativeAreal2DPostgreSQLConverter, SecurityKeyManager, TokenRevocationStore\) Constructor
+
+Initializes a new instance of the [BuildingSolarRadiationController](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.BuildingSolarRadiationController 'DiGi\.GIS\.WebAPI\.Classes\.BuildingSolarRadiationController') class\. This is the controller's only public constructor: MVC activates it through `ActivatorUtilities`, and a second one would answer every action with 500 \(`Coding - WebAPI Contracts.md` §5\)\.
+
+```csharp
+public BuildingSolarRadiationController(DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher GISWebAPIConfigurationFileWatcher, DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter buildingSolarRadiationPostgreSQLConverter, DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter building2DPostgreSQLConverter, DiGi.GIS.PostgreSQL.Classes.AdministrativeAreal2DPostgreSQLConverter administrativeAreal2DPostgreSQLConverter, DiGi.WebAPI.Classes.SecurityKeyManager? securityKeyManager=null, DiGi.WebAPI.Classes.TokenRevocationStore? tokenRevocationStore=null);
+```
+#### Parameters
+
+<a name='DiGi.GIS.WebAPI.Classes.BuildingSolarRadiationController.BuildingSolarRadiationController(DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher,DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.AdministrativeAreal2DPostgreSQLConverter,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore).GISWebAPIConfigurationFileWatcher'></a>
+
+`GISWebAPIConfigurationFileWatcher` [GISWebAPIConfigurationFileWatcher](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher 'DiGi\.GIS\.WebAPI\.Classes\.GISWebAPIConfigurationFileWatcher')
+
+The configuration watcher holding [AllowUpdateSolarRadiationData](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher.AllowUpdateSolarRadiationData 'DiGi\.GIS\.WebAPI\.Classes\.GISWebAPIConfigurationFileWatcher\.AllowUpdateSolarRadiationData')\.
+
+<a name='DiGi.GIS.WebAPI.Classes.BuildingSolarRadiationController.BuildingSolarRadiationController(DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher,DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.AdministrativeAreal2DPostgreSQLConverter,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore).buildingSolarRadiationPostgreSQLConverter'></a>
+
+`buildingSolarRadiationPostgreSQLConverter` [DiGi\.GIS\.PostgreSQL\.Classes\.BuildingSolarRadiationPostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.classes.buildingsolarradiationpostgresqlconverter 'DiGi\.GIS\.PostgreSQL\.Classes\.BuildingSolarRadiationPostgreSQLConverter')
+
+The converter of the `building_solar_radiation` table \(Storage database\)\.
+
+<a name='DiGi.GIS.WebAPI.Classes.BuildingSolarRadiationController.BuildingSolarRadiationController(DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher,DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.AdministrativeAreal2DPostgreSQLConverter,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore).building2DPostgreSQLConverter'></a>
+
+`building2DPostgreSQLConverter` [DiGi\.GIS\.PostgreSQL\.Classes\.Building2DPostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.classes.building2dpostgresqlconverter 'DiGi\.GIS\.PostgreSQL\.Classes\.Building2DPostgreSQLConverter')
+
+The converter of the `building_2d` table \(Main database\), which decides the county part a write is filed under\.
+
+<a name='DiGi.GIS.WebAPI.Classes.BuildingSolarRadiationController.BuildingSolarRadiationController(DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher,DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.AdministrativeAreal2DPostgreSQLConverter,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore).administrativeAreal2DPostgreSQLConverter'></a>
+
+`administrativeAreal2DPostgreSQLConverter` [DiGi\.GIS\.PostgreSQL\.Classes\.AdministrativeAreal2DPostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.classes.administrativeareal2dpostgresqlconverter 'DiGi\.GIS\.PostgreSQL\.Classes\.AdministrativeAreal2DPostgreSQLConverter')
+
+The converter of the `administrative_areal_2d` table \(Main database\), which widens that decision to the sibling parts of the county\.
+
+<a name='DiGi.GIS.WebAPI.Classes.BuildingSolarRadiationController.BuildingSolarRadiationController(DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher,DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.AdministrativeAreal2DPostgreSQLConverter,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore).securityKeyManager'></a>
+
+`securityKeyManager` [DiGi\.WebAPI\.Classes\.SecurityKeyManager](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.securitykeymanager 'DiGi\.WebAPI\.Classes\.SecurityKeyManager')
+
+The user extension's security key manager; `null` when the user extension is not loaded, in which case every write is refused with 401\.
+
+<a name='DiGi.GIS.WebAPI.Classes.BuildingSolarRadiationController.BuildingSolarRadiationController(DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher,DiGi.GIS.PostgreSQL.Classes.BuildingSolarRadiationPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.AdministrativeAreal2DPostgreSQLConverter,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore).tokenRevocationStore'></a>
+
+`tokenRevocationStore` [DiGi\.WebAPI\.Classes\.TokenRevocationStore](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.tokenrevocationstore 'DiGi\.WebAPI\.Classes\.TokenRevocationStore')
+
+The user extension's token revocation store; `null` when the user extension is not loaded, in which case every write is refused with 401\.
+### Methods
+
+<a name='DiGi.GIS.WebAPI.Classes.BuildingSolarRadiationController.GetSolarRadiationByBuildingModelIdAsync(System.Nullable_long_,System.Nullable_int_,System.Nullable_double_,System.Nullable_int_,System.Nullable_bool_,System.Threading.CancellationToken)'></a>
+
+## BuildingSolarRadiationController\.GetSolarRadiationByBuildingModelIdAsync\(Nullable\<long\>, Nullable\<int\>, Nullable\<double\>, Nullable\<int\>, Nullable\<bool\>, CancellationToken\) Method
+
+Reads the stored solar radiation of a building model\.
+
+Open to every visitor, like the building model read the panel already uses. Every parameter is bound as nullable, and a missing one answers 400 rather than meaning `default` (`Coding - WebAPI Contracts.md` §2). The row is looked for under [countyId](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.BuildingSolarRadiationController.GetSolarRadiationByBuildingModelIdAsync(System.Nullable_long_,System.Nullable_int_,System.Nullable_double_,System.Nullable_int_,System.Nullable_bool_,System.Threading.CancellationToken).countyId 'DiGi\.GIS\.WebAPI\.Classes\.BuildingSolarRadiationController\.GetSolarRadiationByBuildingModelIdAsync\(System\.Nullable\<long\>, System\.Nullable\<int\>, System\.Nullable\<double\>, System\.Nullable\<int\>, System\.Nullable\<bool\>, System\.Threading\.CancellationToken\)\.countyId') and then under every county part, because a building of a multi-part county may be filed under a sibling part.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> GetSolarRadiationByBuildingModelIdAsync(System.Nullable<long> id, System.Nullable<int> countyId, System.Nullable<double> radius, System.Nullable<int> solverVersion, System.Nullable<bool> includeShadingFactors, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.WebAPI.Classes.BuildingSolarRadiationController.GetSolarRadiationByBuildingModelIdAsync(System.Nullable_long_,System.Nullable_int_,System.Nullable_double_,System.Nullable_int_,System.Nullable_bool_,System.Threading.CancellationToken).id'></a>
+
+`id` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The id of the building model\.
+
+<a name='DiGi.GIS.WebAPI.Classes.BuildingSolarRadiationController.GetSolarRadiationByBuildingModelIdAsync(System.Nullable_long_,System.Nullable_int_,System.Nullable_double_,System.Nullable_int_,System.Nullable_bool_,System.Threading.CancellationToken).countyId'></a>
+
+`countyId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The county part the building is filed under\.
+
+<a name='DiGi.GIS.WebAPI.Classes.BuildingSolarRadiationController.GetSolarRadiationByBuildingModelIdAsync(System.Nullable_long_,System.Nullable_int_,System.Nullable_double_,System.Nullable_int_,System.Nullable_bool_,System.Threading.CancellationToken).radius'></a>
+
+`radius` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The neighbour radius, in m, exactly as stored \(the producer rounds it to 0\.1 m\); it is not rounded here\.
+
+<a name='DiGi.GIS.WebAPI.Classes.BuildingSolarRadiationController.GetSolarRadiationByBuildingModelIdAsync(System.Nullable_long_,System.Nullable_int_,System.Nullable_double_,System.Nullable_int_,System.Nullable_bool_,System.Threading.CancellationToken).solverVersion'></a>
+
+`solverVersion` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The solver version\.
+
+<a name='DiGi.GIS.WebAPI.Classes.BuildingSolarRadiationController.GetSolarRadiationByBuildingModelIdAsync(System.Nullable_long_,System.Nullable_int_,System.Nullable_double_,System.Nullable_int_,System.Nullable_bool_,System.Threading.CancellationToken).includeShadingFactors'></a>
+
+`includeShadingFactors` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+True to include every surface's shading factors \(8 760 bytes each, base64\); omitted or false leaves them null, which is all a client needs when the stored summary matches its weather source\.
+
+<a name='DiGi.GIS.WebAPI.Classes.BuildingSolarRadiationController.GetSolarRadiationByBuildingModelIdAsync(System.Nullable_long_,System.Nullable_int_,System.Nullable_double_,System.Nullable_int_,System.Nullable_bool_,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken') to observe for cancellation requests\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. 200 with the [DiGi\.GIS\.Classes\.BuildingSolarRadiationResult](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.classes.buildingsolarradiationresult 'DiGi\.GIS\.Classes\.BuildingSolarRadiationResult'), 204 when nothing is stored for the key, 400 for a missing or invalid parameter, 503 for a transient database failure, or 500\.
+
+<a name='DiGi.GIS.WebAPI.Classes.BuildingSolarRadiationController.SetSolarRadiationAsync(System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken)'></a>
+
+## BuildingSolarRadiationController\.SetSolarRadiationAsync\(JsonObject, CancellationToken\) Method
+
+Stores the solar radiation of a building on behalf of the signed\-in visitor, replacing the result stored for the same key\.
+
+The bearer token identifies the user, as for `yearbuiltdata/setuseryearbuilt`, and [AllowUpdateSolarRadiationData](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher.AllowUpdateSolarRadiationData 'DiGi\.GIS\.WebAPI\.Classes\.GISWebAPIConfigurationFileWatcher\.AllowUpdateSolarRadiationData') gates the write; each refusal is logged distinctly so the cause of a 4xx is recoverable where the status is shared. The server stamps [DiGi\.GIS\.Classes\.BuildingSolarRadiationResult\.UserEmail](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.classes.buildingsolarradiationresult.useremail 'DiGi\.GIS\.Classes\.BuildingSolarRadiationResult\.UserEmail') from the token, ignoring any value in the body, and sets [DiGi\.GIS\.Classes\.BuildingSolarRadiationResult\.CreatedAt](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.classes.buildingsolarradiationresult.createdat 'DiGi\.GIS\.Classes\.BuildingSolarRadiationResult\.CreatedAt') to now.
+
+The body is the DiGi JSON of a [DiGi\.GIS\.Classes\.BuildingSolarRadiationResult](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.classes.buildingsolarradiationresult 'DiGi\.GIS\.Classes\.BuildingSolarRadiationResult') (`ToJsonObject()`, with `_type`), bound as a [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject') so the host's System.Text.Json formatter never sees the DiGi layout. The county part is resolved from the body's reference through `building_2d`, widened to the sibling parts of the body's `CountyId`; the body's part is only the candidate (`Coding - GIS Administrative Data.md`).
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> SetSolarRadiationAsync(System.Text.Json.Nodes.JsonObject? jsonObject, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.WebAPI.Classes.BuildingSolarRadiationController.SetSolarRadiationAsync(System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The result to store\.
+
+<a name='DiGi.GIS.WebAPI.Classes.BuildingSolarRadiationController.SetSolarRadiationAsync(System.Text.Json.Nodes.JsonObject,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken') to observe for cancellation requests\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. 200 with the id of the stored row; 401 without a valid user token; 400 for a disabled flag or an invalid body; 404 when no part of the county holds the reference; 503 for a transient database failure; or 500 when the write failed\.
 
 <a name='DiGi.GIS.WebAPI.Classes.BuildingsPostTask'></a>
 
@@ -4523,6 +5459,8 @@ The converter used for handling EPW file operations within the PostgreSQL databa
 
 Asynchronously retrieves the closest EPWFile to the given coordinate \(x, y\)\.
 
+The response header `DiGi-EPWFile-Id` ([EPWFileId](DiGi.GIS.WebAPI.Constants.md#DiGi.GIS.WebAPI.Constants.Header.EPWFileId 'DiGi\.GIS\.WebAPI\.Constants\.Header\.EPWFileId')) carries the id of the `epw_file` row the body holds, as an invariant integer, so a client can name the weather source of a stored solar radiation summary. The body is unchanged.
+
 ```csharp
 public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> GetEPWFileAsync(double x, double y, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
 ```
@@ -4711,6 +5649,34 @@ The path to the configuration file to be watched\.
 The time interval in milliseconds between checks for changes to the configuration file\.
 ### Properties
 
+<a name='DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher.AllowDeleteYearBuiltData'></a>
+
+## GISWebAPIConfigurationFileWatcher\.AllowDeleteYearBuiltData Property
+
+Gets a value indicating whether stored year built data may be deleted \- whole objects, one prediction run, or user entries withdrawn by moderation\.
+
+Kept apart from [AllowUpdateYearBuiltData](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher.AllowUpdateYearBuiltData 'DiGi\.GIS\.WebAPI\.Classes\.GISWebAPIConfigurationFileWatcher\.AllowUpdateYearBuiltData') because a delete has no undo: a host can accept new predictions and user entries while refusing removals. A missing value denies.
+
+```csharp
+public bool AllowDeleteYearBuiltData { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher.AllowUpdateAddressPoint'></a>
+
+## GISWebAPIConfigurationFileWatcher\.AllowUpdateAddressPoint Property
+
+Gets a value indicating whether updates to PRG address points are permitted according to the configuration file\.
+
+```csharp
+public bool AllowUpdateAddressPoint { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
 <a name='DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher.AllowUpdateAdministrativeAreal2D'></a>
 
 ## GISWebAPIConfigurationFileWatcher\.AllowUpdateAdministrativeAreal2D Property
@@ -4810,6 +5776,21 @@ Gets a value indicating whether updates to orthophoto data are permitted accordi
 
 ```csharp
 public bool AllowUpdateOrtoDatas { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher.AllowUpdateSolarRadiationData'></a>
+
+## GISWebAPIConfigurationFileWatcher\.AllowUpdateSolarRadiationData Property
+
+Gets a value indicating whether signed\-in users may store the solar radiation of a building \(`gis/buildingsolarradiation/setsolarradiation`\)\.
+
+The write is authorized by the user's bearer token, not by the access key, so this flag is the host's only switch for it. A missing value denies.
+
+```csharp
+public bool AllowUpdateSolarRadiationData { get; }
 ```
 
 #### Property Value
@@ -5179,7 +6160,7 @@ public DiGi.PostgreSQL.Table.Classes.FilterGroup? FilterGroup { get; set; }
 
 ## HistogramRequestParameter\.HistogramBucketing Property
 
-Gets or sets the bucketing rule\. Defaults to [DiGi\.PostgreSQL\.Table\.Enums\.HistogramBucketing\.EqualWidth](https://learn.microsoft.com/en-us/dotnet/api/digi.postgresql.table.enums.histogrambucketing.equalwidth 'DiGi\.PostgreSQL\.Table\.Enums\.HistogramBucketing\.EqualWidth') \(`width_bucket` over the scope's \[min, max\], the maximum in the overflow bucket [BucketCount](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.HistogramRequestParameter.BucketCount 'DiGi\.GIS\.WebAPI\.Classes\.HistogramRequestParameter\.BucketCount') \+ 1\); [DiGi\.PostgreSQL\.Table\.Enums\.HistogramBucketing\.EqualCount](https://learn.microsoft.com/en-us/dotnet/api/digi.postgresql.table.enums.histogrambucketing.equalcount 'DiGi\.PostgreSQL\.Table\.Enums\.HistogramBucketing\.EqualCount') \(`ntile`\) gives every bucket the same number of rows, so a skewed column keeps its resolution where its rows are \- what a consumer placing quantiles needs \(ZiolkowskiJakub/DiGi\.PostgreSQL\#7\)\.
+Gets or sets the bucketing rule\. Defaults to [DiGi\.PostgreSQL\.Table\.Enums\.HistogramBucketing\.EqualWidth](https://learn.microsoft.com/en-us/dotnet/api/digi.postgresql.table.enums.histogrambucketing.equalwidth 'DiGi\.PostgreSQL\.Table\.Enums\.HistogramBucketing\.EqualWidth') \(`width_bucket` over the scope's \[min, max\], the maximum in the overflow bucket [BucketCount](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.HistogramRequestParameter.BucketCount 'DiGi\.GIS\.WebAPI\.Classes\.HistogramRequestParameter\.BucketCount') \+ 1\); [DiGi\.PostgreSQL\.Table\.Enums\.HistogramBucketing\.EqualCount](https://learn.microsoft.com/en-us/dotnet/api/digi.postgresql.table.enums.histogrambucketing.equalcount 'DiGi\.PostgreSQL\.Table\.Enums\.HistogramBucketing\.EqualCount') \(`ntile`\) gives every bucket the same number of rows, so a skewed column keeps its resolution where its rows are \- what a consumer placing quantiles needs \(DiGi\-Organization/DiGi\.PostgreSQL\#7\)\.
 
 Sent as the integer value; an omitted property keeps equal width, so clients written against the earlier contract are unaffected.
 
@@ -5192,6 +6173,97 @@ public DiGi.PostgreSQL.Table.Enums.HistogramBucketing HistogramBucketing { get; 
 
 ### Example
 1
+
+<a name='DiGi.GIS.WebAPI.Classes.MinimumAttribute'></a>
+
+## MinimumAttribute Class
+
+Declares the smallest value a numeric action parameter may carry, without the ceiling a [System\.ComponentModel\.DataAnnotations\.RangeAttribute](https://learn.microsoft.com/en-us/dotnet/api/system.componentmodel.dataannotations.rangeattribute 'System\.ComponentModel\.DataAnnotations\.RangeAttribute') would force into the served document\.
+
+Applied to a query parameter it is enforced by MVC model validation, so `[ApiController]` answers a violation with HTTP 400 before the action runs - the same rejection the action's own guard already produced, now at binding (DiGi-Organization/DiGi.GIS.WebAPI#47). A null value passes, so an optional parameter (an `int?` county filter) keeps its "omitted means no filter" meaning; a mandatory one is refused by `[BindRequired]`, not here.
+
+A floor states the guard it mirrors exactly: 0 for `commandTimeout < 0`, 1 for `countyId <= 0`, so the attribute never rejects a value the action accepts nor accepts one it rejects. A non-numeric or [System\.Double\.NaN](https://learn.microsoft.com/en-us/dotnet/api/system.double.nan 'System\.Double\.NaN') value is refused, matching the actions' own finiteness guards.
+
+[ParameterMinimumSchemaFilter](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.ParameterMinimumSchemaFilter 'DiGi\.GIS\.WebAPI\.Classes\.ParameterMinimumSchemaFilter') carries the same floor into the parameter's OpenAPI schema as `minimum` - and as `exclusiveMinimum` when [Exclusive](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.MinimumAttribute.Exclusive 'DiGi\.GIS\.WebAPI\.Classes\.MinimumAttribute\.Exclusive') is set - so the document states the domain without the absurd `maximum` a `[Range(min, double.MaxValue)]` would emit.
+
+```csharp
+public sealed class MinimumAttribute : System.ComponentModel.DataAnnotations.ValidationAttribute
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [System\.Attribute](https://learn.microsoft.com/en-us/dotnet/api/system.attribute 'System\.Attribute') → [System\.ComponentModel\.DataAnnotations\.ValidationAttribute](https://learn.microsoft.com/en-us/dotnet/api/system.componentmodel.dataannotations.validationattribute 'System\.ComponentModel\.DataAnnotations\.ValidationAttribute') → MinimumAttribute
+### Constructors
+
+<a name='DiGi.GIS.WebAPI.Classes.MinimumAttribute.MinimumAttribute(double)'></a>
+
+## MinimumAttribute\(double\) Constructor
+
+Initializes a new instance of the [MinimumAttribute](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.MinimumAttribute 'DiGi\.GIS\.WebAPI\.Classes\.MinimumAttribute') class with an inclusive floor\.
+
+```csharp
+public MinimumAttribute(double minimum);
+```
+#### Parameters
+
+<a name='DiGi.GIS.WebAPI.Classes.MinimumAttribute.MinimumAttribute(double).minimum'></a>
+
+`minimum` [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+The smallest value the parameter may carry\.
+### Properties
+
+<a name='DiGi.GIS.WebAPI.Classes.MinimumAttribute.Exclusive'></a>
+
+## MinimumAttribute\.Exclusive Property
+
+Whether the floor itself is excluded, for a domain that is strictly greater than the floor rather than at least it\.
+
+```csharp
+public bool Exclusive { get; set; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.GIS.WebAPI.Classes.MinimumAttribute.Minimum'></a>
+
+## MinimumAttribute\.Minimum Property
+
+The smallest value the parameter may carry, inclusive unless [Exclusive](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.MinimumAttribute.Exclusive 'DiGi\.GIS\.WebAPI\.Classes\.MinimumAttribute\.Exclusive') is set\.
+
+```csharp
+public double Minimum { get; }
+```
+
+#### Property Value
+[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+### Methods
+
+<a name='DiGi.GIS.WebAPI.Classes.MinimumAttribute.IsValid(object,System.ComponentModel.DataAnnotations.ValidationContext)'></a>
+
+## MinimumAttribute\.IsValid\(object, ValidationContext\) Method
+
+Determines whether the bound value lies at or above the floor, or strictly above it when [Exclusive](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.MinimumAttribute.Exclusive 'DiGi\.GIS\.WebAPI\.Classes\.MinimumAttribute\.Exclusive') is set\.
+
+```csharp
+protected override System.ComponentModel.DataAnnotations.ValidationResult? IsValid(object? value, System.ComponentModel.DataAnnotations.ValidationContext validationContext);
+```
+#### Parameters
+
+<a name='DiGi.GIS.WebAPI.Classes.MinimumAttribute.IsValid(object,System.ComponentModel.DataAnnotations.ValidationContext).value'></a>
+
+`value` [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object')
+
+The bound value; null \(an omitted optional parameter\) is always valid\.
+
+<a name='DiGi.GIS.WebAPI.Classes.MinimumAttribute.IsValid(object,System.ComponentModel.DataAnnotations.ValidationContext).validationContext'></a>
+
+`validationContext` [System\.ComponentModel\.DataAnnotations\.ValidationContext](https://learn.microsoft.com/en-us/dotnet/api/system.componentmodel.dataannotations.validationcontext 'System\.ComponentModel\.DataAnnotations\.ValidationContext')
+
+The context describing the parameter being validated\.
+
+#### Returns
+[System\.ComponentModel\.DataAnnotations\.ValidationResult](https://learn.microsoft.com/en-us/dotnet/api/system.componentmodel.dataannotations.validationresult 'System\.ComponentModel\.DataAnnotations\.ValidationResult')  
+[System\.ComponentModel\.DataAnnotations\.ValidationResult\.Success](https://learn.microsoft.com/en-us/dotnet/api/system.componentmodel.dataannotations.validationresult.success 'System\.ComponentModel\.DataAnnotations\.ValidationResult\.Success') when the value lies inside the domain; otherwise a result naming the floor\.
 
 <a name='DiGi.GIS.WebAPI.Classes.MultivalueAggregateRequestParameter'></a>
 
@@ -5278,6 +6350,26 @@ public DiGi.PostgreSQL.Table.Classes.FilterGroup? FilterGroup { get; set; }
 
 #### Property Value
 [DiGi\.PostgreSQL\.Table\.Classes\.FilterGroup](https://learn.microsoft.com/en-us/dotnet/api/digi.postgresql.table.classes.filtergroup 'DiGi\.PostgreSQL\.Table\.Classes\.FilterGroup')
+
+<a name='DiGi.GIS.WebAPI.Classes.MultivalueAggregateRequestParameter.MaxGroups'></a>
+
+## MultivalueAggregateRequestParameter\.MaxGroups Property
+
+Gets or sets the maximum number of distinct\-value groups a [DiGi\.PostgreSQL\.Table\.Enums\.MultivalueAggregateFunction\.SplitValueDistribution](https://learn.microsoft.com/en-us/dotnet/api/digi.postgresql.table.enums.multivalueaggregatefunction.splitvaluedistribution 'DiGi\.PostgreSQL\.Table\.Enums\.MultivalueAggregateFunction\.SplitValueDistribution') may return\. Defaults to 1000\.
+
+For [DiGi\.PostgreSQL\.Table\.Enums\.MultivalueAggregateFunction\.SplitValueDistribution](https://learn.microsoft.com/en-us/dotnet/api/digi.postgresql.table.enums.multivalueaggregatefunction.splitvaluedistribution 'DiGi\.PostgreSQL\.Table\.Enums\.MultivalueAggregateFunction\.SplitValueDistribution') only: the result carries at most this many groups plus one trailing truncation marker, so a result longer than this means the distribution was cut and the caller drops the last element. Ignored by [DiGi\.PostgreSQL\.Table\.Enums\.MultivalueAggregateFunction\.SplitDistinctCount](https://learn.microsoft.com/en-us/dotnet/api/digi.postgresql.table.enums.multivalueaggregatefunction.splitdistinctcount 'DiGi\.PostgreSQL\.Table\.Enums\.MultivalueAggregateFunction\.SplitDistinctCount').
+
+Capped because the group count is a `GROUP BY` divisor rather than a page size: the server builds and returns one row per distinct value whatever the table holds, so an unbounded value turns a cheap aggregate into an arbitrarily large response.
+
+```csharp
+public int MaxGroups { get; set; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+### Example
+20
 
 <a name='DiGi.GIS.WebAPI.Classes.MultivalueAggregateRequestParameter.MultivalueAggregateFunction'></a>
 
@@ -5541,7 +6633,7 @@ The maximum number of duplicate references to return\. Defaults to 100\.
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\. Defaults to 600 seconds\.
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\. Defaults to 600 seconds\.
 
 <a name='DiGi.GIS.WebAPI.Classes.OccupancyDataController.GetBuilding2DDuplicateReferencesAsync(System.Nullable_int_,int,int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -5551,7 +6643,7 @@ The cancellation token used to observe while waiting for the task to complete\.
 
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
-An [Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult') containing the list of duplicate references, or 404 if none are found\.
+An [Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult') containing the list of duplicate references \- `200 []` when there are none \- or 500 when the query could not run, so "clean" and "failed" are never the same answer\.
 
 <a name='DiGi.GIS.WebAPI.Classes.OccupancyDataController.GetBuilding2DDuplicatesCountAsync(System.Nullable_int_,int,System.Threading.CancellationToken)'></a>
 
@@ -5574,7 +6666,7 @@ The optional integer identifier of the county to filter by; if null, counts acro
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\. Defaults to 600 seconds\.
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\. Defaults to 600 seconds\.
 
 <a name='DiGi.GIS.WebAPI.Classes.OccupancyDataController.GetBuilding2DDuplicatesCountAsync(System.Nullable_int_,int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -5618,6 +6710,72 @@ A cancellation token that can be used by the caller to cancel the asynchronous o
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 An [Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult') containing the requested building 2D items, or a [Microsoft\.AspNetCore\.Mvc\.BadRequestResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.badrequestresult 'Microsoft\.AspNetCore\.Mvc\.BadRequestResult') if the reference is null or whitespace\.
+
+<a name='DiGi.GIS.WebAPI.Classes.OccupancyDataController.GetBuilding2DSnapshotByCountyIdAsync(System.Nullable_int_,int,System.Threading.CancellationToken)'></a>
+
+## OccupancyDataController\.GetBuilding2DSnapshotByCountyIdAsync\(Nullable\<int\>, int, CancellationToken\) Method
+
+Asynchronously retrieves a read\-only snapshot of the stored building occupancy rows, one entry per county part, to compare the stored occupancies before and after a re\-run\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> GetBuilding2DSnapshotByCountyIdAsync(System.Nullable<int> countyId=null, int commandTimeout=600, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.WebAPI.Classes.OccupancyDataController.GetBuilding2DSnapshotByCountyIdAsync(System.Nullable_int_,int,System.Threading.CancellationToken).countyId'></a>
+
+`countyId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The optional integer identifier of the county part to restrict the snapshot to; if null, every county part is measured\.
+
+<a name='DiGi.GIS.WebAPI.Classes.OccupancyDataController.GetBuilding2DSnapshotByCountyIdAsync(System.Nullable_int_,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds for the execution of each command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\. Defaults to 600 seconds\.
+
+<a name='DiGi.GIS.WebAPI.Classes.OccupancyDataController.GetBuilding2DSnapshotByCountyIdAsync(System.Nullable_int_,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token used to observe while waiting for the task to complete\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+An [Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult') containing the list of [DiGi\.GIS\.PostgreSQL\.Classes\.Building2DOccupancySnapshotResult](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.classes.building2doccupancysnapshotresult 'DiGi\.GIS\.PostgreSQL\.Classes\.Building2DOccupancySnapshotResult') \- `200 []` when no row is stored \- or 500 when the query could not run, so "empty" and "failed" are never the same answer\.
+
+<a name='DiGi.GIS.WebAPI.Classes.OccupancyDataController.GetBuilding2DSubdivisionSnapshotByCountyIdAsync(System.Nullable_int_,int,System.Threading.CancellationToken)'></a>
+
+## OccupancyDataController\.GetBuilding2DSubdivisionSnapshotByCountyIdAsync\(Nullable\<int\>, int, CancellationToken\) Method
+
+Asynchronously retrieves, for one county part, each subdivision's occupancy figure next to the sum of the occupancy rows stored for the buildings filed under it, to check that the distribution conserves the figure\.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> GetBuilding2DSubdivisionSnapshotByCountyIdAsync(System.Nullable<int> countyId=null, int commandTimeout=600, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.WebAPI.Classes.OccupancyDataController.GetBuilding2DSubdivisionSnapshotByCountyIdAsync(System.Nullable_int_,int,System.Threading.CancellationToken).countyId'></a>
+
+`countyId` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The integer identifier of the county part; required, as an omitted value is refused with HTTP 400 rather than read as zero\.
+
+<a name='DiGi.GIS.WebAPI.Classes.OccupancyDataController.GetBuilding2DSubdivisionSnapshotByCountyIdAsync(System.Nullable_int_,int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\. Defaults to 600 seconds\.
+
+<a name='DiGi.GIS.WebAPI.Classes.OccupancyDataController.GetBuilding2DSubdivisionSnapshotByCountyIdAsync(System.Nullable_int_,int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The cancellation token used to observe while waiting for the task to complete\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+An [Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult') containing the list of [DiGi\.GIS\.PostgreSQL\.Classes\.Building2DOccupancySubdivisionResult](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.classes.building2doccupancysubdivisionresult 'DiGi\.GIS\.PostgreSQL\.Classes\.Building2DOccupancySubdivisionResult') \- `200 []` when the county part holds none \- or 500 when the query could not run\.
 
 <a name='DiGi.GIS.WebAPI.Classes.OccupancyDatasPostTask'></a>
 
@@ -5859,7 +7017,7 @@ A boolean value indicating whether to perform an ANALYZE operation before readin
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\. Defaults to 600 seconds\.
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\. Defaults to 600 seconds\.
 
 <a name='DiGi.GIS.WebAPI.Classes.OrtoDatasController.GetCountByCountyIdAsync(int,bool,bool,int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -5879,7 +7037,7 @@ Retrieves the orthophoto coverage factor for a specified administrative area 2D 
 
 Below county level the figure is counted rather than estimated. A subdivision and a municipality have no partition of their own - both tables are partitioned by `county_id` - so the coverage is measured over the buildings whose centre lies inside the area's <b>polygon</b>, by reading its county once per side and matching the references in memory. Membership is geometric, not the stored `subdivision_id`: where the subdivision layer nests, a district holds nothing by that column while its polygon holds thousands, and a municipality is measured over its own polygon rather than as a sum of its subdivisions, which would count a nested city once per level (DiGi.GIS.PostgreSQL#77). County and above keep the planner's row estimate, which is what makes a voivodeship or a country affordable at all, so an exact sub-county figure and its county's estimate can differ by a few percent and both be right.
 
-Where building data is measured but no orthophoto partition has been created for a county, the county has zero orthophotos stored and yields a coverage factor of `0.0`. A coverage that cannot be measured (missing or unanalysed building data, or an unanalysed orthophoto partition) answers 204 NoContent; `countbycountyid?estimated=true` reads the state of one county, answering 200 when it is analysed, 204 when it is unanalysed and 404 when it has no partition.
+Where building data is measured but no orthophoto partition has been created for a county, the county has zero orthophotos stored and yields a coverage factor of `0.0`. A coverage that cannot be measured (missing or unanalysed building data, or an unanalysed orthophoto partition) answers 204 NoContent; `countbycountyid?estimated=true` reads the state of one county, answering 200 when it is analysed (0 for a county part without a partition), 204 when it is unanalysed and 404 when the identifier is not a county part.
 
 ```csharp
 public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> GetEstimatedCoverageFactorAsync(int administrativeAreal2DId, int commandTimeout=600, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
@@ -5896,7 +7054,7 @@ The unique identifier of the administrative area 2D\.
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of each command\. A value of 0 disables the timeout\. Defaults to 600 seconds\.
+The timeout in seconds for the execution of each command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\. Defaults to 600 seconds\.
 
 <a name='DiGi.GIS.WebAPI.Classes.OrtoDatasController.GetEstimatedCoverageFactorAsync(int,int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -5941,7 +7099,7 @@ Refreshes the statistics before reading them\. This applies only to the estimate
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of each command\. A value of 0 disables the timeout\. Defaults to 600 seconds\.
+The timeout in seconds for the execution of each command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\. Defaults to 600 seconds\.
 
 <a name='DiGi.GIS.WebAPI.Classes.OrtoDatasController.GetEstimatedCoverageFactorsAsync(System.Collections.Generic.IEnumerable_int_,System.Nullable_bool_,int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -6237,7 +7395,7 @@ The identifiers of the counties to report on, repeated once per county\. Omit to
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\. Defaults to 600 seconds\.
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\. Defaults to 600 seconds\.
 
 <a name='DiGi.GIS.WebAPI.Classes.OrtoDatasController.GetQueueSummariesByCountyIdsAsync(System.Collections.Generic.List_int_,int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -6274,7 +7432,7 @@ Optional `building_2d` part ids that confine the draw; omitted or empty draws fr
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\. Defaults to 30 seconds\.
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\. Defaults to 30 seconds\.
 
 <a name='DiGi.GIS.WebAPI.Classes.OrtoDatasController.GetRandomBuilding2DReferenceAsync(int[],int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -6311,13 +7469,13 @@ The identifier of the county to compare\. One polygon part, not a code \- a mult
 
 `sampleCount` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-How many references to name back per disagreeing category\. The counts are exact whatever this is; the samples are what make a disagreement actionable\.
+How many references to name back per disagreeing category\. The counts are exact whatever this is; the samples are what make a disagreement actionable\. Between 0 and [MaximumSampleCount](DiGi.GIS.WebAPI.Constants.md#DiGi.GIS.WebAPI.Constants.OrtoDatas.MaximumSampleCount 'DiGi\.GIS\.WebAPI\.Constants\.OrtoDatas\.MaximumSampleCount'), inclusive\.
 
 <a name='DiGi.GIS.WebAPI.Classes.OrtoDatasController.GetSubdivisionLinksByCountyIdAsync(int,int,int,System.Threading.CancellationToken).commandTimeout'></a>
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of each command\. A value of 0 disables the timeout\. Defaults to 600 seconds\.
+The timeout in seconds for the execution of each command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\. Defaults to 600 seconds\.
 
 <a name='DiGi.GIS.WebAPI.Classes.OrtoDatasController.GetSubdivisionLinksByCountyIdAsync(int,int,int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -6354,7 +7512,7 @@ The identifiers of the county partitions to summarise, repeated once per county\
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\. Defaults to 600 seconds\.
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\. Defaults to 600 seconds\.
 
 <a name='DiGi.GIS.WebAPI.Classes.OrtoDatasController.GetSummariesByCountyIdsAsync(System.Collections.Generic.List_int_,int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -6422,25 +7580,25 @@ public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> NextB
 
 `count` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The maximum number of building 2D reference objects to retrieve\. Defaults to 100\.
+The maximum number of building 2D reference objects to retrieve\. Must be at least 1\. Defaults to 100\.
 
 <a name='DiGi.GIS.WebAPI.Classes.OrtoDatasController.NextBuilding2DReferencesAsync(int,int,int,int,System.Threading.CancellationToken).claimTimeoutMinutes'></a>
 
 `claimTimeoutMinutes` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The duration in minutes before an unacknowledged claim expires and returns to the queue\. Defaults to 30\.
+The duration in minutes before an unacknowledged claim expires and returns to the queue\. Must be at least 1\. Defaults to 30\.
 
 <a name='DiGi.GIS.WebAPI.Classes.OrtoDatasController.NextBuilding2DReferencesAsync(int,int,int,int,System.Threading.CancellationToken).maxAttempts'></a>
 
 `maxAttempts` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The maximum number of claim attempts before a reference is retired as a poison row\. Defaults to 5\.
+The maximum number of claim attempts before a reference is retired as a poison row\. Must be at least 1\. Defaults to 5\.
 
 <a name='DiGi.GIS.WebAPI.Classes.OrtoDatasController.NextBuilding2DReferencesAsync(int,int,int,int,System.Threading.CancellationToken).commandTimeout'></a>
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\. Defaults to 60 seconds\.
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\. Defaults to 60 seconds\.
 
 <a name='DiGi.GIS.WebAPI.Classes.OrtoDatasController.NextBuilding2DReferencesAsync(int,int,int,int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -6584,6 +7742,23 @@ public int Count { get; set; }
 #### Property Value
 [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
+<a name='DiGi.GIS.WebAPI.Classes.OrtoDatasFromDatabasePostTask.MaxConsecutiveFailureCount'></a>
+
+## OrtoDatasFromDatabasePostTask\.MaxConsecutiveFailureCount Property
+
+Gets or sets how many failed batches in a row stop the task\. Defaults to 3; values below 1 are treated as 1\.
+
+A batch fails when a request times out or the connection drops, when Building2Ds cannot be fetched, or when the upload or the acknowledge is not accepted. Its references stay claimed and return to the queue when their lease expires, so the run moves on to the next batch. A batch that stores OrtoDatas resets the count. Reaching the limit ends the task with a [System\.TimeoutException](https://learn.microsoft.com/en-us/dotnet/api/system.timeoutexception 'System\.TimeoutException') naming the county and the last failure, so a dead server still stops the run.
+
+No host exposes this setting, so the default is the production value.
+
+```csharp
+public int MaxConsecutiveFailureCount { get; set; }
+```
+
+#### Property Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
 <a name='DiGi.GIS.WebAPI.Classes.OrtoDatasFromDatabasePostTask.OrtoDatasBuilding2DOptions'></a>
 
 ## OrtoDatasFromDatabasePostTask\.OrtoDatasBuilding2DOptions Property
@@ -6619,6 +7794,8 @@ Derived
 
 Handles the posting of OrtoDatas objects to the PostgreSQL web API\.
 
+OrtoDatas carry imagery, so [SerializableObjectsPostOptions](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.SerializableObjectsPostTask_T_.SerializableObjectsPostOptions 'DiGi\.GIS\.WebAPI\.Classes\.SerializableObjectsPostTask\<T\>\.SerializableObjectsPostOptions') defaults to [DefaultDelay](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.OrtoDatasPostTask.DefaultDelay 'DiGi\.GIS\.WebAPI\.Classes\.OrtoDatasPostTask\.DefaultDelay') per attempt and [DefaultBatchMemorySize](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.OrtoDatasPostTask.DefaultBatchMemorySize 'DiGi\.GIS\.WebAPI\.Classes\.OrtoDatasPostTask\.DefaultBatchMemorySize') per request instead of the general 20 s and 3 MB. No host exposes these settings, so these defaults are the production values.
+
 ```csharp
 public OrtoDatasPostTask(DiGi.GIS.WebAPI.Classes.GISWebAPIManager GISWebAPIManager);
 ```
@@ -6629,6 +7806,33 @@ public OrtoDatasPostTask(DiGi.GIS.WebAPI.Classes.GISWebAPIManager GISWebAPIManag
 `GISWebAPIManager` [GISWebAPIManager](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.GISWebAPIManager 'DiGi\.GIS\.WebAPI\.Classes\.GISWebAPIManager')
 
 The manager instance used to handle PostgreSQL web API operations\.
+### Fields
+
+<a name='DiGi.GIS.WebAPI.Classes.OrtoDatasPostTask.DefaultBatchMemorySize'></a>
+
+## OrtoDatasPostTask\.DefaultBatchMemorySize Field
+
+Default uncompressed batch size in bytes for OrtoDatas uploads \(1 MB\), so a slow write fails less often and a retry resends less\.
+
+```csharp
+public const int DefaultBatchMemorySize = 1048576;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GIS.WebAPI.Classes.OrtoDatasPostTask.DefaultDelay'></a>
+
+## OrtoDatasPostTask\.DefaultDelay Field
+
+Default per\-attempt upload timeout for OrtoDatas\. Kept below the 60 s [System\.Net\.Http\.HttpClient\.Timeout](https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httpclient.timeout 'System\.Net\.Http\.HttpClient\.Timeout') set in [ServiceProvider\(\)](DiGi.GIS.WebAPI.md#DiGi.GIS.WebAPI.Create.ServiceProvider() 'DiGi\.GIS\.WebAPI\.Create\.ServiceProvider\(\)'), which would otherwise cut the attempt first\.
+
+```csharp
+public static readonly TimeSpan DefaultDelay;
+```
+
+#### Field Value
+[System\.TimeSpan](https://learn.microsoft.com/en-us/dotnet/api/system.timespan 'System\.TimeSpan')
 ### Properties
 
 <a name='DiGi.GIS.WebAPI.Classes.OrtoDatasPostTask.Code'></a>
@@ -6658,6 +7862,48 @@ public System.Nullable<int> CountyId { get; set; }
 
 #### Property Value
 [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+### Methods
+
+<a name='DiGi.GIS.WebAPI.Classes.OrtoDatasPostTask.ExecuteAsync(System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoDatas_,System.Collections.Generic.IEnumerable_int_,DiGi.Core.Classes.LongProgressWrapper,System.Threading.CancellationToken)'></a>
+
+## OrtoDatasPostTask\.ExecuteAsync\(IEnumerable\<OrtoDatas\>, IEnumerable\<int\>, LongProgressWrapper, CancellationToken\) Method
+
+Asynchronously posts orthodata in memory\-sized batches, naming the county rows they belong to\.
+
+Several identifiers are the polygon parts of one county, and the server files each entry under the part holding its `building_2d` row; a single identifier is written verbatim.
+
+```csharp
+protected System.Threading.Tasks.Task<bool> ExecuteAsync(System.Collections.Generic.IEnumerable<DiGi.GIS.Classes.OrtoDatas>? values, System.Collections.Generic.IEnumerable<int>? countyIds, DiGi.Core.Classes.LongProgressWrapper? longProgressWrapper, System.Threading.CancellationToken cancellationToken);
+```
+#### Parameters
+
+<a name='DiGi.GIS.WebAPI.Classes.OrtoDatasPostTask.ExecuteAsync(System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoDatas_,System.Collections.Generic.IEnumerable_int_,DiGi.Core.Classes.LongProgressWrapper,System.Threading.CancellationToken).values'></a>
+
+`values` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[DiGi\.GIS\.Classes\.OrtoDatas](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.classes.ortodatas 'DiGi\.GIS\.Classes\.OrtoDatas')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The orthodata to post\.
+
+<a name='DiGi.GIS.WebAPI.Classes.OrtoDatasPostTask.ExecuteAsync(System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoDatas_,System.Collections.Generic.IEnumerable_int_,DiGi.Core.Classes.LongProgressWrapper,System.Threading.CancellationToken).countyIds'></a>
+
+`countyIds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The identifiers of the county rows the orthodata belongs to \- normally every polygon part of one county\.
+
+<a name='DiGi.GIS.WebAPI.Classes.OrtoDatasPostTask.ExecuteAsync(System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoDatas_,System.Collections.Generic.IEnumerable_int_,DiGi.Core.Classes.LongProgressWrapper,System.Threading.CancellationToken).longProgressWrapper'></a>
+
+`longProgressWrapper` [DiGi\.Core\.Classes\.LongProgressWrapper](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.longprogresswrapper 'DiGi\.Core\.Classes\.LongProgressWrapper')
+
+Tracks the number of entries posted\.
+
+<a name='DiGi.GIS.WebAPI.Classes.OrtoDatasPostTask.ExecuteAsync(System.Collections.Generic.IEnumerable_DiGi.GIS.Classes.OrtoDatas_,System.Collections.Generic.IEnumerable_int_,DiGi.Core.Classes.LongProgressWrapper,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken') to observe for cancellation requests\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. True when every batch was accepted; false when there was nothing to post or a batch was refused\.
 
 <a name='DiGi.GIS.WebAPI.Classes.OrtoDatasTask'></a>
 
@@ -6696,6 +7942,50 @@ The manager responsible for handling GIS PostgreSQL Web API operations\.
 `gISPostgreSQLConverterManager` [DiGi\.GIS\.PostgreSQL\.Classes\.GISPostgreSQLConverterManager](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.classes.gispostgresqlconvertermanager 'DiGi\.GIS\.PostgreSQL\.Classes\.GISPostgreSQLConverterManager')
 
 The manager that handles conversion processes for GIS data within a PostgreSQL database context\.
+
+<a name='DiGi.GIS.WebAPI.Classes.ParameterMinimumSchemaFilter'></a>
+
+## ParameterMinimumSchemaFilter Class
+
+Carries the floor a [MinimumAttribute](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.MinimumAttribute 'DiGi\.GIS\.WebAPI\.Classes\.MinimumAttribute') declares on an action parameter into that parameter's OpenAPI schema, so the served document states the domain with a `minimum` and no `maximum` \(DiGi\-Organization/DiGi\.GIS\.WebAPI\#47\)\.
+
+Swashbuckle maps only the DataAnnotations it knows, so a custom attribute is invisible to it; but the pass that generates a query parameter's schema runs every registered schema filter with the parameter in the context, which is where this one reads the floor from. Registered through the host's `IWebAPISchemaFilter` hook, the same way as [TableWireFormatSchemaFilter](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.TableWireFormatSchemaFilter 'DiGi\.GIS\.WebAPI\.Classes\.TableWireFormatSchemaFilter').
+
+The floor is rendered through [System\.Globalization\.CultureInfo\.InvariantCulture](https://learn.microsoft.com/en-us/dotnet/api/system.globalization.cultureinfo.invariantculture 'System\.Globalization\.CultureInfo\.InvariantCulture') because an OpenAPI number keyword is an identity, not prose: a decimal separator following the serving machine's culture would describe a different bound to every reader.
+
+```csharp
+public class ParameterMinimumSchemaFilter : DiGi.WebAPI.Interfaces.IWebAPISchemaFilter, Swashbuckle.AspNetCore.SwaggerGen.ISchemaFilter
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → ParameterMinimumSchemaFilter
+
+Implements [DiGi\.WebAPI\.Interfaces\.IWebAPISchemaFilter](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.interfaces.iwebapischemafilter 'DiGi\.WebAPI\.Interfaces\.IWebAPISchemaFilter'), [Swashbuckle\.AspNetCore\.SwaggerGen\.ISchemaFilter](https://learn.microsoft.com/en-us/dotnet/api/swashbuckle.aspnetcore.swaggergen.ischemafilter 'Swashbuckle\.AspNetCore\.SwaggerGen\.ISchemaFilter')
+### Methods
+
+<a name='DiGi.GIS.WebAPI.Classes.ParameterMinimumSchemaFilter.Apply(Microsoft.OpenApi.IOpenApiSchema,Swashbuckle.AspNetCore.SwaggerGen.SchemaFilterContext)'></a>
+
+## ParameterMinimumSchemaFilter\.Apply\(IOpenApiSchema, SchemaFilterContext\) Method
+
+Sets `minimum` on the schema of a parameter carrying [MinimumAttribute](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.MinimumAttribute 'DiGi\.GIS\.WebAPI\.Classes\.MinimumAttribute') \- or `exclusiveMinimum` alone for an exclusive floor, which is how `Microsoft.OpenApi` carries a strict bound: setting `ExclusiveMinimum` clears `Minimum`, so the two never compete over the same edge\.
+
+```csharp
+public void Apply(Microsoft.OpenApi.IOpenApiSchema schema, Swashbuckle.AspNetCore.SwaggerGen.SchemaFilterContext context);
+```
+#### Parameters
+
+<a name='DiGi.GIS.WebAPI.Classes.ParameterMinimumSchemaFilter.Apply(Microsoft.OpenApi.IOpenApiSchema,Swashbuckle.AspNetCore.SwaggerGen.SchemaFilterContext).schema'></a>
+
+`schema` [Microsoft\.OpenApi\.IOpenApiSchema](https://learn.microsoft.com/en-us/dotnet/api/microsoft.openapi.iopenapischema 'Microsoft\.OpenApi\.IOpenApiSchema')
+
+The OpenAPI schema to be modified\.
+
+<a name='DiGi.GIS.WebAPI.Classes.ParameterMinimumSchemaFilter.Apply(Microsoft.OpenApi.IOpenApiSchema,Swashbuckle.AspNetCore.SwaggerGen.SchemaFilterContext).context'></a>
+
+`context` [Swashbuckle\.AspNetCore\.SwaggerGen\.SchemaFilterContext](https://learn.microsoft.com/en-us/dotnet/api/swashbuckle.aspnetcore.swaggergen.schemafiltercontext 'Swashbuckle\.AspNetCore\.SwaggerGen\.SchemaFilterContext')
+
+The context containing information about the schema being filtered\.
+
+Implements [Apply\(IOpenApiSchema, SchemaFilterContext\)](https://learn.microsoft.com/en-us/dotnet/api/swashbuckle.aspnetcore.swaggergen.ischemafilter.apply#swashbuckle-aspnetcore-swaggergen-ischemafilter-apply(microsoft-openapi-iopenapischema-swashbuckle-aspnetcore-swaggergen-schemafiltercontext) 'Swashbuckle\.AspNetCore\.SwaggerGen\.ISchemaFilter\.Apply\(Microsoft\.OpenApi\.IOpenApiSchema,Swashbuckle\.AspNetCore\.SwaggerGen\.SchemaFilterContext\)')
 
 <a name='DiGi.GIS.WebAPI.Classes.SerializableObjectsPostOptions'></a>
 
@@ -6804,6 +8094,7 @@ The type of serializable object being posted, which must implement [DiGi\.Core\.
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.BackgroundTask](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.backgroundtask 'DiGi\.Core\.Classes\.BackgroundTask') → [DiGi\.Core\.Classes\.CancelableBackgroundTask](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.cancelablebackgroundtask 'DiGi\.Core\.Classes\.CancelableBackgroundTask') → [DiGi\.Core\.Classes\.ReportableBackgroundTask&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.reportablebackgroundtask-1 'DiGi\.Core\.Classes\.ReportableBackgroundTask\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.reportablebackgroundtask-1 'DiGi\.Core\.Classes\.ReportableBackgroundTask\`1') → SerializableObjectsPostTask\<T\>
 
 Derived  
+↳ [AddressPointsPostTask](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.AddressPointsPostTask 'DiGi\.GIS\.WebAPI\.Classes\.AddressPointsPostTask')  
 ↳ [AdministrativeAreal2DsPostTask](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.AdministrativeAreal2DsPostTask 'DiGi\.GIS\.WebAPI\.Classes\.AdministrativeAreal2DsPostTask')  
 ↳ [Building2DsPostTask](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.Building2DsPostTask 'DiGi\.GIS\.WebAPI\.Classes\.Building2DsPostTask')  
 ↳ [BuildingModelsPostTask](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.BuildingModelsPostTask 'DiGi\.GIS\.WebAPI\.Classes\.BuildingModelsPostTask')  
@@ -6975,6 +8266,142 @@ public DiGi.PostgreSQL.Table.Enums.SinglevalueAggregateFunction SinglevalueAggre
 ### Example
 Sum
 
+<a name='DiGi.GIS.WebAPI.Classes.TableWireFormatDocumentFilter'></a>
+
+## TableWireFormatDocumentFilter Class
+
+Removes the Core\.IO [DiGi\.Core\.IO\.Table\.Classes\.Row](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.table.classes.row 'DiGi\.Core\.IO\.Table\.Classes\.Row') component a generated document no longer references\.
+
+Swashbuckle registers that component while it generates a table's schema - a Core.IO table is an `IEnumerable<Row>`, so the array items reference it - and [TableWireFormatSchemaFilter](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.TableWireFormatSchemaFilter 'DiGi\.GIS\.WebAPI\.Classes\.TableWireFormatSchemaFilter') then replaces those items with the `TableConverter` format, whose rows are positional value arrays (DiGi-Organization/DiGi.GIS.WebAPI#44). Nothing else can reference the Core.IO `Row`, so without this filter the served document would keep advertising a row object schema the wire never carries.
+
+Registered through the host's `IWebAPIDocumentFilter` hook, after the host's own document filters, mirroring how `DiGi.WebAPI.WindowsService` removes its unreferenced enum components.
+
+```csharp
+public class TableWireFormatDocumentFilter : DiGi.WebAPI.Interfaces.IWebAPIDocumentFilter, Swashbuckle.AspNetCore.SwaggerGen.IDocumentFilter
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → TableWireFormatDocumentFilter
+
+Implements [DiGi\.WebAPI\.Interfaces\.IWebAPIDocumentFilter](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.interfaces.iwebapidocumentfilter 'DiGi\.WebAPI\.Interfaces\.IWebAPIDocumentFilter'), [Swashbuckle\.AspNetCore\.SwaggerGen\.IDocumentFilter](https://learn.microsoft.com/en-us/dotnet/api/swashbuckle.aspnetcore.swaggergen.idocumentfilter 'Swashbuckle\.AspNetCore\.SwaggerGen\.IDocumentFilter')
+### Methods
+
+<a name='DiGi.GIS.WebAPI.Classes.TableWireFormatDocumentFilter.Apply(Microsoft.OpenApi.OpenApiDocument,Swashbuckle.AspNetCore.SwaggerGen.DocumentFilterContext)'></a>
+
+## TableWireFormatDocumentFilter\.Apply\(OpenApiDocument, DocumentFilterContext\) Method
+
+Removes the document's Core\.IO `Row` component when nothing in the document references it\.
+
+```csharp
+public void Apply(Microsoft.OpenApi.OpenApiDocument swaggerDoc, Swashbuckle.AspNetCore.SwaggerGen.DocumentFilterContext context);
+```
+#### Parameters
+
+<a name='DiGi.GIS.WebAPI.Classes.TableWireFormatDocumentFilter.Apply(Microsoft.OpenApi.OpenApiDocument,Swashbuckle.AspNetCore.SwaggerGen.DocumentFilterContext).swaggerDoc'></a>
+
+`swaggerDoc` [Microsoft\.OpenApi\.OpenApiDocument](https://learn.microsoft.com/en-us/dotnet/api/microsoft.openapi.openapidocument 'Microsoft\.OpenApi\.OpenApiDocument')
+
+The OpenAPI document to be modified\.
+
+<a name='DiGi.GIS.WebAPI.Classes.TableWireFormatDocumentFilter.Apply(Microsoft.OpenApi.OpenApiDocument,Swashbuckle.AspNetCore.SwaggerGen.DocumentFilterContext).context'></a>
+
+`context` [Swashbuckle\.AspNetCore\.SwaggerGen\.DocumentFilterContext](https://learn.microsoft.com/en-us/dotnet/api/swashbuckle.aspnetcore.swaggergen.documentfiltercontext 'Swashbuckle\.AspNetCore\.SwaggerGen\.DocumentFilterContext')
+
+The context of the document being generated\.
+
+Implements [Apply\(OpenApiDocument, DocumentFilterContext\)](https://learn.microsoft.com/en-us/dotnet/api/swashbuckle.aspnetcore.swaggergen.idocumentfilter.apply#swashbuckle-aspnetcore-swaggergen-idocumentfilter-apply(microsoft-openapi-openapidocument-swashbuckle-aspnetcore-swaggergen-documentfiltercontext) 'Swashbuckle\.AspNetCore\.SwaggerGen\.IDocumentFilter\.Apply\(Microsoft\.OpenApi\.OpenApiDocument,Swashbuckle\.AspNetCore\.SwaggerGen\.DocumentFilterContext\)')
+
+<a name='DiGi.GIS.WebAPI.Classes.TableWireFormatDocumentFilter.SchemaReferenceVisitor'></a>
+
+## TableWireFormatDocumentFilter\.SchemaReferenceVisitor Class
+
+Collects the id of every schema component referenced in a walked OpenAPI document, the way `DiGi.WebAPI.WindowsService`'s own visitor does\.
+
+Overrides `Visit(IOpenApiReferenceHolder)`: the walker reports a `$ref` there, while `Visit(IOpenApiSchema)` never sees one.
+
+```csharp
+private sealed class TableWireFormatDocumentFilter.SchemaReferenceVisitor : Microsoft.OpenApi.OpenApiVisitorBase
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [Microsoft\.OpenApi\.OpenApiVisitorBase](https://learn.microsoft.com/en-us/dotnet/api/microsoft.openapi.openapivisitorbase 'Microsoft\.OpenApi\.OpenApiVisitorBase') → SchemaReferenceVisitor
+### Properties
+
+<a name='DiGi.GIS.WebAPI.Classes.TableWireFormatDocumentFilter.SchemaReferenceVisitor.Ids'></a>
+
+## TableWireFormatDocumentFilter\.SchemaReferenceVisitor\.Ids Property
+
+Gets the ids of the referenced schema components collected so far\.
+
+```csharp
+public System.Collections.Generic.HashSet<string> Ids { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.HashSet&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1 'System\.Collections\.Generic\.HashSet\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.hashset-1 'System\.Collections\.Generic\.HashSet\`1')
+### Methods
+
+<a name='DiGi.GIS.WebAPI.Classes.TableWireFormatDocumentFilter.SchemaReferenceVisitor.Visit(Microsoft.OpenApi.IOpenApiReferenceHolder)'></a>
+
+## TableWireFormatDocumentFilter\.SchemaReferenceVisitor\.Visit\(IOpenApiReferenceHolder\) Method
+
+Records the component id of a schema reference\.
+
+```csharp
+public override void Visit(Microsoft.OpenApi.IOpenApiReferenceHolder referenceHolder);
+```
+#### Parameters
+
+<a name='DiGi.GIS.WebAPI.Classes.TableWireFormatDocumentFilter.SchemaReferenceVisitor.Visit(Microsoft.OpenApi.IOpenApiReferenceHolder).referenceHolder'></a>
+
+`referenceHolder` [Microsoft\.OpenApi\.IOpenApiReferenceHolder](https://learn.microsoft.com/en-us/dotnet/api/microsoft.openapi.iopenapireferenceholder 'Microsoft\.OpenApi\.IOpenApiReferenceHolder')
+
+The reference being visited\.
+
+<a name='DiGi.GIS.WebAPI.Classes.TableWireFormatSchemaFilter'></a>
+
+## TableWireFormatSchemaFilter Class
+
+Rewrites the schema of a Core\.IO table payload so that it describes the format the DiGi `TableConverter` writes, not what the MVC JSON options would\.
+
+Every `buildingdata/table*` operation answers with `Core.IO.Table.Convert.ToSystem_String<Table, Column, Row>`: a root object carrying exactly `Columns`, an array of DiGi-serialized column objects, and `Rows`, an array of positional value arrays - one value per column, in column order - with no root `_type` (DiGi-Organization/DiGi.GIS.WebAPI#44).
+
+Registered through the host's `IWebAPISchemaFilter` hook, so it runs after `DiGi.WebAPI.WindowsService`'s `WireFormatSchemaFilter` and fully replaces whatever that filter produced for the type. A Core.IO table is not an `ISerializableObject`, so without this filter the host would describe the type's public members in camelCase, which matches neither writer.
+
+The column items are an open schema requiring only `_type` instead of referencing a component: the document's `Column` schema id is already taken by `DiGi.PostgreSQL.Table.Classes.Column` (the `buildingdata/columns*` operations serve it), and a second component registration would conflict on Swashbuckle's default id.
+
+```csharp
+public class TableWireFormatSchemaFilter : DiGi.WebAPI.Interfaces.IWebAPISchemaFilter, Swashbuckle.AspNetCore.SwaggerGen.ISchemaFilter
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → TableWireFormatSchemaFilter
+
+Implements [DiGi\.WebAPI\.Interfaces\.IWebAPISchemaFilter](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.interfaces.iwebapischemafilter 'DiGi\.WebAPI\.Interfaces\.IWebAPISchemaFilter'), [Swashbuckle\.AspNetCore\.SwaggerGen\.ISchemaFilter](https://learn.microsoft.com/en-us/dotnet/api/swashbuckle.aspnetcore.swaggergen.ischemafilter 'Swashbuckle\.AspNetCore\.SwaggerGen\.ISchemaFilter')
+### Methods
+
+<a name='DiGi.GIS.WebAPI.Classes.TableWireFormatSchemaFilter.Apply(Microsoft.OpenApi.IOpenApiSchema,Swashbuckle.AspNetCore.SwaggerGen.SchemaFilterContext)'></a>
+
+## TableWireFormatSchemaFilter\.Apply\(IOpenApiSchema, SchemaFilterContext\) Method
+
+Replaces the schema of a Core\.IO table with the `TableConverter` wire format: an object requiring exactly `Columns` and `Rows`\.
+
+```csharp
+public void Apply(Microsoft.OpenApi.IOpenApiSchema schema, Swashbuckle.AspNetCore.SwaggerGen.SchemaFilterContext context);
+```
+#### Parameters
+
+<a name='DiGi.GIS.WebAPI.Classes.TableWireFormatSchemaFilter.Apply(Microsoft.OpenApi.IOpenApiSchema,Swashbuckle.AspNetCore.SwaggerGen.SchemaFilterContext).schema'></a>
+
+`schema` [Microsoft\.OpenApi\.IOpenApiSchema](https://learn.microsoft.com/en-us/dotnet/api/microsoft.openapi.iopenapischema 'Microsoft\.OpenApi\.IOpenApiSchema')
+
+The OpenAPI schema to be modified\.
+
+<a name='DiGi.GIS.WebAPI.Classes.TableWireFormatSchemaFilter.Apply(Microsoft.OpenApi.IOpenApiSchema,Swashbuckle.AspNetCore.SwaggerGen.SchemaFilterContext).context'></a>
+
+`context` [Swashbuckle\.AspNetCore\.SwaggerGen\.SchemaFilterContext](https://learn.microsoft.com/en-us/dotnet/api/swashbuckle.aspnetcore.swaggergen.schemafiltercontext 'Swashbuckle\.AspNetCore\.SwaggerGen\.SchemaFilterContext')
+
+The context containing information about the schema being filtered\.
+
+Implements [Apply\(IOpenApiSchema, SchemaFilterContext\)](https://learn.microsoft.com/en-us/dotnet/api/swashbuckle.aspnetcore.swaggergen.ischemafilter.apply#swashbuckle-aspnetcore-swaggergen-ischemafilter-apply(microsoft-openapi-iopenapischema-swashbuckle-aspnetcore-swaggergen-schemafiltercontext) 'Swashbuckle\.AspNetCore\.SwaggerGen\.ISchemaFilter\.Apply\(Microsoft\.OpenApi\.IOpenApiSchema,Swashbuckle\.AspNetCore\.SwaggerGen\.SchemaFilterContext\)')
+
 <a name='DiGi.GIS.WebAPI.Classes.TerrainController'></a>
 
 ## TerrainController Class
@@ -7036,7 +8463,7 @@ private const int tileSize = 128;
 
 Resolves which county partitions an area covers\.
 
-This has to happen here rather than inside the terrain converter. The terrain points live in the Storage database and the administrative geometry in Main, and a PostgreSQL connection cannot reach across databases - so the only place both are available is the host, where each converter carries its own connection. The write side has always worked this way; see `PostgreSQLTerrainPointCreateTableTask`.
+This has to happen here rather than inside the terrain converter. The terrain points live in the Storage database and the administrative geometry in Main, and a PostgreSQL connection cannot reach across databases - so the only place both are available is the host, where each converter carries its own connection. The write side has always worked this way; see `PostgreSQLTerrainPointUpdateTask`.
 
 ```csharp
 private System.Threading.Tasks.Task<System.Collections.Generic.HashSet<int>?> CountyIdsAsync(DiGi.Geometry.Planar.Classes.BoundingBox2D boundingBox2D, double tolerance, System.Threading.CancellationToken cancellationToken);
@@ -7071,7 +8498,7 @@ The identifiers of the counties the area meets, or [null](https://docs.microsoft
 
 Asynchronously retrieves the number of terrain points stored for one county partition\.
 
-The cheapest question that can be asked of the store, and the one that separates a county that was never sampled from one that was sampled and holds nothing.
+The cheapest question that can be asked of the store. A county part that holds no points answers 0; only an identifier that is not a county part answers 404.
 
 ```csharp
 public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> GetCountByCountyIdAsync(int countyId, bool estimated=false, bool analyze=false, int commandTimeout=600, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
@@ -7100,7 +8527,7 @@ A boolean value indicating whether to perform an ANALYZE operation before readin
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\. Defaults to 600 seconds\.
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\. Defaults to 600 seconds\.
 
 <a name='DiGi.GIS.WebAPI.Classes.TerrainController.GetCountByCountyIdAsync(int,bool,bool,int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -7110,7 +8537,7 @@ A cancellation token that can be used by the caller to cancel the asynchronous o
 
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
-An [Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult') carrying the count, 204 NoContent when the partition exists but is unanalysed, or 404 NotFound when the county has no partition\.
+An [Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult') carrying the count, 0 for a county part that has no partition \(it holds no rows\), 204 NoContent when the partition exists but is unanalysed, or 404 NotFound when the identifier is not a county part\.
 
 <a name='DiGi.GIS.WebAPI.Classes.TerrainController.GetCoverageByCountyIdAsync(int,double,double,double,System.Nullable_double_,int,int,System.Threading.CancellationToken)'></a>
 
@@ -7167,7 +8594,7 @@ The largest number of missing coordinates returned\. The count itself is reporte
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\. Defaults to 600 seconds\.
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\. Defaults to 600 seconds\.
 
 <a name='DiGi.GIS.WebAPI.Classes.TerrainController.GetCoverageByCountyIdAsync(int,double,double,double,System.Nullable_double_,int,int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -7204,13 +8631,13 @@ The identifiers of the county partitions to measure, repeated once per county\. 
 
 `gridSize` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
-The lattice spacing a sampling run used, in metres, when it is known\.
+The lattice spacing a sampling run used, in metres, when it is known\. Strictly greater than zero when supplied\.
 
 <a name='DiGi.GIS.WebAPI.Classes.TerrainController.GetDensitiesByCountyIdsAsync(System.Collections.Generic.List_int_,System.Nullable_double_,int,System.Threading.CancellationToken).commandTimeout'></a>
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\. Defaults to 600 seconds\.
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\. Defaults to 600 seconds\.
 
 <a name='DiGi.GIS.WebAPI.Classes.TerrainController.GetDensitiesByCountyIdsAsync(System.Collections.Generic.List_int_,System.Nullable_double_,int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -7293,7 +8720,7 @@ The largest number of missing coordinates returned\.
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\. Defaults to 600 seconds\.
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\. Defaults to 600 seconds\.
 
 <a name='DiGi.GIS.WebAPI.Classes.TerrainController.GetGapsByBoundingBoxAsync(double,double,double,double,double,double,double,System.Nullable_double_,int,int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -7438,7 +8865,7 @@ The identifiers of the county partitions to summarise, repeated once per county\
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\. Defaults to 600 seconds\.
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\. Defaults to 600 seconds\.
 
 <a name='DiGi.GIS.WebAPI.Classes.TerrainController.GetSummariesByCountyIdsAsync(System.Collections.Generic.List_int_,int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -7627,6 +9054,71 @@ The resolved tolerance, in metres\.
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
 [true](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool') when the tolerance is usable; otherwise [false](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool')\.
 
+<a name='DiGi.GIS.WebAPI.Classes.TransientDatabaseFailureAttribute'></a>
+
+## TransientDatabaseFailureAttribute Class
+
+Answers a transient database failure that escapes an action with HTTP 503 and `Retry-After: 30` \- the "retry can succeed" response the hand\-written `catch (NpgsqlException exception) when (exception.IsTransient)` blocks give \- instead of the host's uniform 500 \(DiGi\-Organization/DiGi\.GIS\.WebAPI\#71\)\.
+
+Applied at class level to every GIS controller, so an action that has no catch of its own, and every action added later, keeps the contract. An action with a generic `catch (Exception)` must let the transient failure through (`when (exception is not NpgsqlException { IsTransient: true })`) for this filter to see it. Any other exception is left unhandled, so the host still answers 500.
+
+A failure counts as transient when the exception or one of its inner exceptions is an [Npgsql\.NpgsqlException](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlexception 'Npgsql\.NpgsqlException') with [Npgsql\.NpgsqlException\.IsTransient](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlexception.istransient 'Npgsql\.NpgsqlException\.IsTransient') set - a refused or dropped connection, a timeout, or a server that is starting up, in recovery or out of connection slots.
+
+```csharp
+public sealed class TransientDatabaseFailureAttribute : Microsoft.AspNetCore.Mvc.Filters.ExceptionFilterAttribute
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [System\.Attribute](https://learn.microsoft.com/en-us/dotnet/api/system.attribute 'System\.Attribute') → [Microsoft\.AspNetCore\.Mvc\.Filters\.ExceptionFilterAttribute](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.filters.exceptionfilterattribute 'Microsoft\.AspNetCore\.Mvc\.Filters\.ExceptionFilterAttribute') → TransientDatabaseFailureAttribute
+### Fields
+
+<a name='DiGi.GIS.WebAPI.Classes.TransientDatabaseFailureAttribute.Message'></a>
+
+## TransientDatabaseFailureAttribute\.Message Field
+
+The response body, matching the hand\-written blocks\.
+
+```csharp
+public const string Message = "Database temporarily unavailable; retry shortly";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.GIS.WebAPI.Classes.TransientDatabaseFailureAttribute.RetryAfter'></a>
+
+## TransientDatabaseFailureAttribute\.RetryAfter Field
+
+The seconds a client is told to wait before retrying, matching the hand\-written blocks\.
+
+```csharp
+public const string RetryAfter = "30";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+### Methods
+
+<a name='DiGi.GIS.WebAPI.Classes.TransientDatabaseFailureAttribute.IsTransient(System.Exception)'></a>
+
+## TransientDatabaseFailureAttribute\.IsTransient\(Exception\) Method
+
+Checks whether an exception, or one of its inner exceptions, is a transient [Npgsql\.NpgsqlException](https://learn.microsoft.com/en-us/dotnet/api/npgsql.npgsqlexception 'Npgsql\.NpgsqlException')\.
+
+```csharp
+public static bool IsTransient(System.Exception? exception);
+```
+#### Parameters
+
+<a name='DiGi.GIS.WebAPI.Classes.TransientDatabaseFailureAttribute.IsTransient(System.Exception).exception'></a>
+
+`exception` [System\.Exception](https://learn.microsoft.com/en-us/dotnet/api/system.exception 'System\.Exception')
+
+The exception to check\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+[true](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool') when a retry can succeed; otherwise [false](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool')\.
+
 <a name='DiGi.GIS.WebAPI.Classes.UniqueValuesByColumnUniqueIdParameter'></a>
 
 ## UniqueValuesByColumnUniqueIdParameter Class
@@ -7780,7 +9272,7 @@ The converter used for administrative area operations\.
 Asynchronously evaluates and returns data compliance of administrative areas against BDL statistical units for the specified administrative area type\.
 
 ```csharp
-public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> GetComplianceAsync(System.Nullable<DiGi.GIS.PostgreSQL.Enums.AdministrativeArealType> administrativeArealType=null, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> GetComplianceAsync(System.Nullable<DiGi.GIS.PostgreSQL.Enums.AdministrativeArealType> administrativeArealType, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
 ```
 #### Parameters
 
@@ -7890,19 +9382,19 @@ public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> GetMa
 
 `code` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
-The unique administrative code\.
+The unique administrative code\. Either \(code and administrativearealtype\) or id must be supplied\.
 
 <a name='DiGi.GIS.WebAPI.Classes.UnitController.GetMatchAsync(string,System.Nullable_DiGi.GIS.PostgreSQL.Enums.AdministrativeArealType_,System.Nullable_int_,System.Threading.CancellationToken).administrativeArealType'></a>
 
 `administrativeArealType` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[DiGi\.GIS\.PostgreSQL\.Enums\.AdministrativeArealType](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.enums.administrativearealtype 'DiGi\.GIS\.PostgreSQL\.Enums\.AdministrativeArealType')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
-The administrative area type\.
+The administrative area type\. Either \(code and administrativearealtype\) or id must be supplied\.
 
 <a name='DiGi.GIS.WebAPI.Classes.UnitController.GetMatchAsync(string,System.Nullable_DiGi.GIS.PostgreSQL.Enums.AdministrativeArealType_,System.Nullable_int_,System.Threading.CancellationToken).id'></a>
 
 `id` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
 
-The integer identifier of the administrative area in PostgreSQL\.
+The integer identifier of the administrative area in PostgreSQL\. Either \(code and administrativearealtype\) or id must be supplied\.
 
 <a name='DiGi.GIS.WebAPI.Classes.UnitController.GetMatchAsync(string,System.Nullable_DiGi.GIS.PostgreSQL.Enums.AdministrativeArealType_,System.Nullable_int_,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -8090,48 +9582,54 @@ public class YearBuiltDataController : DiGi.WebAPI.Classes.WebAPIController
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [Microsoft\.AspNetCore\.Mvc\.ControllerBase](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.controllerbase 'Microsoft\.AspNetCore\.Mvc\.ControllerBase') → [DiGi\.WebAPI\.Classes\.WebAPIController](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.webapicontroller 'DiGi\.WebAPI\.Classes\.WebAPIController') → YearBuiltDataController
 ### Constructors
 
-<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.YearBuiltDataController(DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher,DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.AdministrativeAreal2DPostgreSQLConverter,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore)'></a>
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.YearBuiltDataController(DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher,DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.AdministrativeAreal2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingDataPostgreSQLConverter,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore)'></a>
 
-## YearBuiltDataController\(GISWebAPIConfigurationFileWatcher, YearBuiltDataPostgreSQLConverter, Building2DPostgreSQLConverter, AdministrativeAreal2DPostgreSQLConverter, SecurityKeyManager, TokenRevocationStore\) Constructor
+## YearBuiltDataController\(GISWebAPIConfigurationFileWatcher, YearBuiltDataPostgreSQLConverter, Building2DPostgreSQLConverter, AdministrativeAreal2DPostgreSQLConverter, BuildingDataPostgreSQLConverter, SecurityKeyManager, TokenRevocationStore\) Constructor
 
 Initializes a new instance of the YearBuiltDataController class\.
 
 ```csharp
-public YearBuiltDataController(DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher GISWebAPIConfigurationFileWatcher, DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter yearBuiltDataPostgreSQLConverter, DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter building2DPostgreSQLConverter, DiGi.GIS.PostgreSQL.Classes.AdministrativeAreal2DPostgreSQLConverter administrativeAreal2DPostgreSQLConverter, DiGi.WebAPI.Classes.SecurityKeyManager? securityKeyManager=null, DiGi.WebAPI.Classes.TokenRevocationStore? tokenRevocationStore=null);
+public YearBuiltDataController(DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher GISWebAPIConfigurationFileWatcher, DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter yearBuiltDataPostgreSQLConverter, DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter building2DPostgreSQLConverter, DiGi.GIS.PostgreSQL.Classes.AdministrativeAreal2DPostgreSQLConverter administrativeAreal2DPostgreSQLConverter, DiGi.GIS.PostgreSQL.Classes.BuildingDataPostgreSQLConverter buildingDataPostgreSQLConverter, DiGi.WebAPI.Classes.SecurityKeyManager? securityKeyManager=null, DiGi.WebAPI.Classes.TokenRevocationStore? tokenRevocationStore=null);
 ```
 #### Parameters
 
-<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.YearBuiltDataController(DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher,DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.AdministrativeAreal2DPostgreSQLConverter,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore).GISWebAPIConfigurationFileWatcher'></a>
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.YearBuiltDataController(DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher,DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.AdministrativeAreal2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingDataPostgreSQLConverter,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore).GISWebAPIConfigurationFileWatcher'></a>
 
 `GISWebAPIConfigurationFileWatcher` [GISWebAPIConfigurationFileWatcher](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher 'DiGi\.GIS\.WebAPI\.Classes\.GISWebAPIConfigurationFileWatcher')
 
 The configuration file watcher used to monitor changes to the PostgreSQL Web API configuration\.
 
-<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.YearBuiltDataController(DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher,DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.AdministrativeAreal2DPostgreSQLConverter,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore).yearBuiltDataPostgreSQLConverter'></a>
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.YearBuiltDataController(DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher,DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.AdministrativeAreal2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingDataPostgreSQLConverter,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore).yearBuiltDataPostgreSQLConverter'></a>
 
 `yearBuiltDataPostgreSQLConverter` [DiGi\.GIS\.PostgreSQL\.Classes\.YearBuiltDataPostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.classes.yearbuiltdatapostgresqlconverter 'DiGi\.GIS\.PostgreSQL\.Classes\.YearBuiltDataPostgreSQLConverter')
 
 The converter for YearBuiltData objects when interacting with a PostgreSQL database\.
 
-<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.YearBuiltDataController(DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher,DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.AdministrativeAreal2DPostgreSQLConverter,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore).building2DPostgreSQLConverter'></a>
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.YearBuiltDataController(DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher,DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.AdministrativeAreal2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingDataPostgreSQLConverter,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore).building2DPostgreSQLConverter'></a>
 
 `building2DPostgreSQLConverter` [DiGi\.GIS\.PostgreSQL\.Classes\.Building2DPostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.classes.building2dpostgresqlconverter 'DiGi\.GIS\.PostgreSQL\.Classes\.Building2DPostgreSQLConverter')
 
 The converter for Building2D objects, used to read which county row a reference is already filed under\.
 
-<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.YearBuiltDataController(DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher,DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.AdministrativeAreal2DPostgreSQLConverter,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore).administrativeAreal2DPostgreSQLConverter'></a>
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.YearBuiltDataController(DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher,DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.AdministrativeAreal2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingDataPostgreSQLConverter,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore).administrativeAreal2DPostgreSQLConverter'></a>
 
 `administrativeAreal2DPostgreSQLConverter` [DiGi\.GIS\.PostgreSQL\.Classes\.AdministrativeAreal2DPostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.classes.administrativeareal2dpostgresqlconverter 'DiGi\.GIS\.PostgreSQL\.Classes\.AdministrativeAreal2DPostgreSQLConverter')
 
 The converter for administrative areal 2D data when interacting with a PostgreSQL database\.
 
-<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.YearBuiltDataController(DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher,DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.AdministrativeAreal2DPostgreSQLConverter,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore).securityKeyManager'></a>
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.YearBuiltDataController(DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher,DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.AdministrativeAreal2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingDataPostgreSQLConverter,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore).buildingDataPostgreSQLConverter'></a>
+
+`buildingDataPostgreSQLConverter` [DiGi\.GIS\.PostgreSQL\.Classes\.BuildingDataPostgreSQLConverter](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.classes.buildingdatapostgresqlconverter 'DiGi\.GIS\.PostgreSQL\.Classes\.BuildingDataPostgreSQLConverter')
+
+The converter of the building data table, whose derived year built columns are recomputed after the stored history changes\.
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.YearBuiltDataController(DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher,DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.AdministrativeAreal2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingDataPostgreSQLConverter,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore).securityKeyManager'></a>
 
 `securityKeyManager` [DiGi\.WebAPI\.Classes\.SecurityKeyManager](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.securitykeymanager 'DiGi\.WebAPI\.Classes\.SecurityKeyManager')
 
 The user extension's security key manager; `null` when the user extension is not loaded, in which case every user\-token check denies\.
 
-<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.YearBuiltDataController(DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher,DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.AdministrativeAreal2DPostgreSQLConverter,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore).tokenRevocationStore'></a>
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.YearBuiltDataController(DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher,DiGi.GIS.PostgreSQL.Classes.YearBuiltDataPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.Building2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.AdministrativeAreal2DPostgreSQLConverter,DiGi.GIS.PostgreSQL.Classes.BuildingDataPostgreSQLConverter,DiGi.WebAPI.Classes.SecurityKeyManager,DiGi.WebAPI.Classes.TokenRevocationStore).tokenRevocationStore'></a>
 
 `tokenRevocationStore` [DiGi\.WebAPI\.Classes\.TokenRevocationStore](https://learn.microsoft.com/en-us/dotnet/api/digi.webapi.classes.tokenrevocationstore 'DiGi\.WebAPI\.Classes\.TokenRevocationStore')
 
@@ -8171,7 +9669,7 @@ A boolean value indicating whether to perform an ANALYZE operation before readin
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\. Defaults to 600 seconds\.
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\. Defaults to 600 seconds\.
 
 <a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.GetCountByCountyIdAsync(int,bool,bool,int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -8181,7 +9679,7 @@ The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dot
 
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
-An [Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult') carrying the count, 204 NoContent when the partition exists but is unanalysed, or 404 NotFound when the county has no partition\.
+An [Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult') carrying the count, 0 for a county part that has no partition \(it holds no rows\), 204 NoContent when the partition exists but is unanalysed, or 404 NotFound when the identifier is not a county part\.
 
 <a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.GetCountyPartMismatchesAsync(string,int,System.Threading.CancellationToken)'></a>
 
@@ -8208,7 +9706,7 @@ An optional county code to restrict the measurement to\. When omitted every mult
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\. Defaults to 600 seconds\.
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\. Defaults to 600 seconds\.
 
 <a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.GetCountyPartMismatchesAsync(string,int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -8218,7 +9716,7 @@ The cancellation token used to observe while waiting for the task to complete\.
 
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
-An [Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult') carrying one entry per part holding a mismatched row, or 404 when no measured part holds one\.
+An [Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult') carrying one entry per part holding a mismatched row \- `200 []` when no measured part holds one \- or 500 when the measurement could not run\.
 
 <a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.GetItemsByReferenceAsync(string,System.Nullable_int_,System.Threading.CancellationToken)'></a>
 
@@ -8280,13 +9778,13 @@ An optional integer representing the county identifier used to filter the search
 
 `fallbackByReference` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
 
-A boolean value indicating whether to perform a fallback search by reference alone for any references not found in the initial search\.
+Whether a reference not found under [countyId](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.YearBuiltDataController.GetItemsByReferencesAsync(System.Collections.Generic.IEnumerable_string_,System.Nullable_int_,bool,int,System.Threading.CancellationToken).countyId 'DiGi\.GIS\.WebAPI\.Classes\.YearBuiltDataController\.GetItemsByReferencesAsync\(System\.Collections\.Generic\.IEnumerable\<string\>, System\.Nullable\<int\>, bool, int, System\.Threading\.CancellationToken\)\.countyId') is also searched under the other polygon parts of the same county, where a row filed under a sibling part sits\. The search is limited to those parts' partitions; a single\-part county needs none\. Without [countyId](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.YearBuiltDataController.GetItemsByReferencesAsync(System.Collections.Generic.IEnumerable_string_,System.Nullable_int_,bool,int,System.Threading.CancellationToken).countyId 'DiGi\.GIS\.WebAPI\.Classes\.YearBuiltDataController\.GetItemsByReferencesAsync\(System\.Collections\.Generic\.IEnumerable\<string\>, System\.Nullable\<int\>, bool, int, System\.Threading\.CancellationToken\)\.countyId') it does nothing\.
 
 <a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.GetItemsByReferencesAsync(System.Collections.Generic.IEnumerable_string_,System.Nullable_int_,bool,int,System.Threading.CancellationToken).commandTimeout'></a>
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\. Defaults to 30 seconds\.
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\. Defaults to 30 seconds\.
 
 <a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.GetItemsByReferencesAsync(System.Collections.Generic.IEnumerable_string_,System.Nullable_int_,bool,int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -8297,6 +9795,41 @@ The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dot
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 A task representing the asynchronous operation, returning a list of year built data items or no content if none were found\.
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.GetPredictedYearBuiltRunsAsync(int[],int,System.Threading.CancellationToken)'></a>
+
+## YearBuiltDataController\.GetPredictedYearBuiltRunsAsync\(int\[\], int, CancellationToken\) Method
+
+Lists the prediction runs stored under the given county parts: one entry per part, stamp and model identifier, with the number of objects carrying it\.
+
+The stamp is reported as [System\.DateTime\.Ticks](https://learn.microsoft.com/en-us/dotnet/api/system.datetime.ticks 'System\.DateTime\.Ticks'), the value `removepredictedyearbuiltsbycountyids` takes, and the model identifier is null for entries written before it was recorded. A part holding no prediction answers `200 []`; a query that could not run answers 500, so "none" and "failed" are never confused.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> GetPredictedYearBuiltRunsAsync(int[]? countyIds, int commandTimeout=600, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.GetPredictedYearBuiltRunsAsync(int[],int,System.Threading.CancellationToken).countyIds'></a>
+
+`countyIds` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+The county parts to list, as a repeated `countyids` parameter\. Required\.
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.GetPredictedYearBuiltRunsAsync(int[],int,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds for the query\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\. Defaults to 600 seconds\.
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.GetPredictedYearBuiltRunsAsync(int[],int,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken') to observe for cancellation requests\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. 200 with a list of [DiGi\.GIS\.PostgreSQL\.Classes\.PredictedYearBuiltRunResult](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.classes.predictedyearbuiltrunresult 'DiGi\.GIS\.PostgreSQL\.Classes\.PredictedYearBuiltRunResult'), 400 for invalid parameters, 503 on a transient database failure, or 500 when the query failed\.
 
 <a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.GetReferenceDuplicatesAsync(System.Nullable_int_,int,int,System.Threading.CancellationToken)'></a>
 
@@ -8325,7 +9858,7 @@ The maximum number of duplicate references to return\. Defaults to 100\.
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\. Defaults to 600 seconds\.
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\. Defaults to 600 seconds\.
 
 <a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.GetReferenceDuplicatesAsync(System.Nullable_int_,int,int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -8335,7 +9868,7 @@ The cancellation token used to observe while waiting for the task to complete\.
 
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
-An [Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult') containing the list of duplicate references, or 404 if none are found\.
+An [Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult') containing the list of duplicate references \- `200 []` when there are none \- or 500 when the query could not run, so "clean" and "failed" are never the same answer\.
 
 <a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.GetReferencesByCountyIdAsync(int,int,System.Threading.CancellationToken)'></a>
 
@@ -8358,7 +9891,7 @@ The unique identifier of the county\.
 
 `commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
 
-The timeout in seconds for the execution of the command\. A value of 0 disables the timeout\. Defaults to 30 seconds\.
+The timeout in seconds for the execution of the command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\. Defaults to 30 seconds\.
 
 <a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.GetReferencesByCountyIdAsync(int,int,System.Threading.CancellationToken).cancellationToken'></a>
 
@@ -8369,6 +9902,370 @@ The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dot
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 An [Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult') containing a list of reference strings if found, or 404 if none are found\.
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.IsValid(int[],string[],int,int,Microsoft.AspNetCore.Mvc.IActionResult)'></a>
+
+## YearBuiltDataController\.IsValid\(int\[\], string\[\], int, int, IActionResult\) Method
+
+Checks the parameters the year built maintenance actions share: at least one county part, a non\-negative command timeout, a limit from 1 to the reference maximum, and no more references than that maximum\.
+
+```csharp
+private bool IsValid(int[]? countyIds, string[]? references, int limit, int commandTimeout, out Microsoft.AspNetCore.Mvc.IActionResult? actionResult);
+```
+#### Parameters
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.IsValid(int[],string[],int,int,Microsoft.AspNetCore.Mvc.IActionResult).countyIds'></a>
+
+`countyIds` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+The county parts of the request\.
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.IsValid(int[],string[],int,int,Microsoft.AspNetCore.Mvc.IActionResult).references'></a>
+
+`references` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+The references of the request, or null when none was sent\.
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.IsValid(int[],string[],int,int,Microsoft.AspNetCore.Mvc.IActionResult).limit'></a>
+
+`limit` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The limit of the request\.
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.IsValid(int[],string[],int,int,Microsoft.AspNetCore.Mvc.IActionResult).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The command timeout of the request\.
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.IsValid(int[],string[],int,int,Microsoft.AspNetCore.Mvc.IActionResult).actionResult'></a>
+
+`actionResult` [Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')
+
+When the parameters are refused, the 400 to answer with; otherwise, null\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+True when the parameters are accepted; otherwise, false\.
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.RefreshBuildingDataYearBuiltAsync(int,System.Collections.Generic.IEnumerable_string_,System.Threading.CancellationToken)'></a>
+
+## YearBuiltDataController\.RefreshBuildingDataYearBuiltAsync\(int, IEnumerable\<string\>, CancellationToken\) Method
+
+Recomputes the derived `building_data` year built columns of the given buildings after a committed user write, widening the given part to every polygon part of its county first\. Best\-effort \- see [RefreshBuildingDataYearBuiltAsync\(IEnumerable&lt;int&gt;, IEnumerable&lt;string&gt;, CancellationToken\)](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.YearBuiltDataController.RefreshBuildingDataYearBuiltAsync(System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,System.Threading.CancellationToken) 'DiGi\.GIS\.WebAPI\.Classes\.YearBuiltDataController\.RefreshBuildingDataYearBuiltAsync\(System\.Collections\.Generic\.IEnumerable\<int\>, System\.Collections\.Generic\.IEnumerable\<string\>, System\.Threading\.CancellationToken\)')\.
+
+```csharp
+private System.Threading.Tasks.Task RefreshBuildingDataYearBuiltAsync(int countyId, System.Collections.Generic.IEnumerable<string> references, System.Threading.CancellationToken cancellationToken);
+```
+#### Parameters
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.RefreshBuildingDataYearBuiltAsync(int,System.Collections.Generic.IEnumerable_string_,System.Threading.CancellationToken).countyId'></a>
+
+`countyId` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The county part the request named\.
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.RefreshBuildingDataYearBuiltAsync(int,System.Collections.Generic.IEnumerable_string_,System.Threading.CancellationToken).references'></a>
+
+`references` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The references of the buildings to recompute\.
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.RefreshBuildingDataYearBuiltAsync(int,System.Collections.Generic.IEnumerable_string_,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken') to observe for cancellation requests\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task 'System\.Threading\.Tasks\.Task')  
+A task that represents the asynchronous operation\.
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.RefreshBuildingDataYearBuiltAsync(System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,System.Threading.CancellationToken)'></a>
+
+## YearBuiltDataController\.RefreshBuildingDataYearBuiltAsync\(IEnumerable\<int\>, IEnumerable\<string\>, CancellationToken\) Method
+
+Recomputes the derived `building_data` year built columns of the given buildings after a committed write to their history, so `Calculated year built` follows a user entry at once rather than at the next building data run\.
+
+Best-effort: the history write has already committed and stands, so a recompute that is not allowed ([AllowUpdateBuildingData](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher.AllowUpdateBuildingData 'DiGi\.GIS\.WebAPI\.Classes\.GISWebAPIConfigurationFileWatcher\.AllowUpdateBuildingData') disabled) or fails is logged and swallowed, and the next recompute or building data run catches the columns up.
+
+```csharp
+private System.Threading.Tasks.Task RefreshBuildingDataYearBuiltAsync(System.Collections.Generic.IEnumerable<int> countyIds, System.Collections.Generic.IEnumerable<string> references, System.Threading.CancellationToken cancellationToken);
+```
+#### Parameters
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.RefreshBuildingDataYearBuiltAsync(System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,System.Threading.CancellationToken).countyIds'></a>
+
+`countyIds` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The county parts the buildings are stored under\.
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.RefreshBuildingDataYearBuiltAsync(System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,System.Threading.CancellationToken).references'></a>
+
+`references` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The references of the buildings to recompute\.
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.RefreshBuildingDataYearBuiltAsync(System.Collections.Generic.IEnumerable_int_,System.Collections.Generic.IEnumerable_string_,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken') to observe for cancellation requests\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task 'System\.Threading\.Tasks\.Task')  
+A task that represents the asynchronous operation\.
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.RemoveItemsByCountyIdsAsync(System.Collections.Generic.IEnumerable_string_,int[],bool,bool,int,int,string,System.Threading.CancellationToken)'></a>
+
+## YearBuiltDataController\.RemoveItemsByCountyIdsAsync\(IEnumerable\<string\>, int\[\], bool, bool, int, int, string, CancellationToken\) Method
+
+Deletes stored year built data objects of the given county parts \- by default only the objects holding no entry at all\.
+
+Gated by the access key and by [AllowDeleteYearBuiltData](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher.AllowDeleteYearBuiltData 'DiGi\.GIS\.WebAPI\.Classes\.GISWebAPIConfigurationFileWatcher\.AllowDeleteYearBuiltData'), a flag of its own because a delete has no undo; either gate failing answers 401. The scope is always the named county parts - normally every polygon part of one county - narrowed to the references in the body when one is sent. Without a body only `emptyonly=true` is accepted, so the widest request this action takes deletes the empty objects of a county.
+
+`dryrun` defaults to true: the rows are selected and counted, nothing is deleted. A request matching more rows than `limit` deletes nothing and answers 413 carrying the counts, so a mistaken scope is refused whole rather than cut short. The result is a [DiGi\.GIS\.PostgreSQL\.Classes\.YearBuiltDataRemoveResult](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.classes.yearbuiltdataremoveresult 'DiGi\.GIS\.PostgreSQL\.Classes\.YearBuiltDataRemoveResult').
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> RemoveItemsByCountyIdsAsync(System.Collections.Generic.IEnumerable<string>? references, int[]? countyIds, bool emptyOnly=true, bool dryRun=true, int limit=10000, int commandTimeout=600, string? key=null, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.RemoveItemsByCountyIdsAsync(System.Collections.Generic.IEnumerable_string_,int[],bool,bool,int,int,string,System.Threading.CancellationToken).references'></a>
+
+`references` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The references of the buildings whose objects are deleted, or none for every building of the parts \(only with [emptyOnly](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.YearBuiltDataController.RemoveItemsByCountyIdsAsync(System.Collections.Generic.IEnumerable_string_,int[],bool,bool,int,int,string,System.Threading.CancellationToken).emptyOnly 'DiGi\.GIS\.WebAPI\.Classes\.YearBuiltDataController\.RemoveItemsByCountyIdsAsync\(System\.Collections\.Generic\.IEnumerable\<string\>, int\[\], bool, bool, int, int, string, System\.Threading\.CancellationToken\)\.emptyOnly')\)\.
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.RemoveItemsByCountyIdsAsync(System.Collections.Generic.IEnumerable_string_,int[],bool,bool,int,int,string,System.Threading.CancellationToken).countyIds'></a>
+
+`countyIds` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+The county parts to delete from, as a repeated `countyids` parameter\. Normally every polygon part of one county\.
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.RemoveItemsByCountyIdsAsync(System.Collections.Generic.IEnumerable_string_,int[],bool,bool,int,int,string,System.Threading.CancellationToken).emptyOnly'></a>
+
+`emptyOnly` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+A value indicating whether only objects holding no entry are deleted\. Defaults to true\.
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.RemoveItemsByCountyIdsAsync(System.Collections.Generic.IEnumerable_string_,int[],bool,bool,int,int,string,System.Threading.CancellationToken).dryRun'></a>
+
+`dryRun` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+A value indicating whether the rows are only counted\. Defaults to true\.
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.RemoveItemsByCountyIdsAsync(System.Collections.Generic.IEnumerable_string_,int[],bool,bool,int,int,string,System.Threading.CancellationToken).limit'></a>
+
+`limit` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The largest number of rows the request may delete, from 1 to 10000\. Defaults to 10000\.
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.RemoveItemsByCountyIdsAsync(System.Collections.Generic.IEnumerable_string_,int[],bool,bool,int,int,string,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds for each database command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\. Defaults to 600 seconds\.
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.RemoveItemsByCountyIdsAsync(System.Collections.Generic.IEnumerable_string_,int[],bool,bool,int,int,string,System.Threading.CancellationToken).key'></a>
+
+`key` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The secret access key supplied in the request header\.
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.RemoveItemsByCountyIdsAsync(System.Collections.Generic.IEnumerable_string_,int[],bool,bool,int,int,string,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken') to observe for cancellation requests\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. 200 with the counts, 413 with the counts when the scope exceeds [limit](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.YearBuiltDataController.RemoveItemsByCountyIdsAsync(System.Collections.Generic.IEnumerable_string_,int[],bool,bool,int,int,string,System.Threading.CancellationToken).limit 'DiGi\.GIS\.WebAPI\.Classes\.YearBuiltDataController\.RemoveItemsByCountyIdsAsync\(System\.Collections\.Generic\.IEnumerable\<string\>, int\[\], bool, bool, int, int, string, System\.Threading\.CancellationToken\)\.limit'), 401 without a valid key or with the flag disabled, 400 for invalid parameters, 503 on a transient database failure, or 500 when the delete failed\.
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.RemovePredictedYearBuiltsByCountyIdsAsync(System.Collections.Generic.IEnumerable_string_,int[],System.Nullable_long_,bool,int,bool,int,string,System.Threading.CancellationToken)'></a>
+
+## YearBuiltDataController\.RemovePredictedYearBuiltsByCountyIdsAsync\(IEnumerable\<string\>, int\[\], Nullable\<long\>, bool, int, bool, int, string, CancellationToken\) Method
+
+Removes one prediction run \- the predicted year built entries stamped [ticks](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.YearBuiltDataController.RemovePredictedYearBuiltsByCountyIdsAsync(System.Collections.Generic.IEnumerable_string_,int[],System.Nullable_long_,bool,int,bool,int,string,System.Threading.CancellationToken).ticks 'DiGi\.GIS\.WebAPI\.Classes\.YearBuiltDataController\.RemovePredictedYearBuiltsByCountyIdsAsync\(System\.Collections\.Generic\.IEnumerable\<string\>, int\[\], System\.Nullable\<long\>, bool, int, bool, int, string, System\.Threading\.CancellationToken\)\.ticks') \- from the stored year built data objects of the given county parts, in one transaction, and optionally recomputes the derived `building_data` columns of the buildings it changed\.
+
+Gated by the access key and by [AllowDeleteYearBuiltData](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher.AllowDeleteYearBuiltData 'DiGi\.GIS\.WebAPI\.Classes\.GISWebAPIConfigurationFileWatcher\.AllowDeleteYearBuiltData'); with `updatebuildingdata=true` also by [AllowUpdateBuildingData](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher.AllowUpdateBuildingData 'DiGi\.GIS\.WebAPI\.Classes\.GISWebAPIConfigurationFileWatcher\.AllowUpdateBuildingData'), checked before anything is written. Any gate failing answers 401.
+
+The stamp is the run's [System\.DateTime\.Ticks](https://learn.microsoft.com/en-us/dotnet/api/system.datetime.ticks 'System\.DateTime\.Ticks') - the key each entry is stored under, as `predictedyearbuiltruns` reports it - never a formatted date. Other stamps and user entries are untouched; an object left with no entry is kept and listed in [DiGi\.GIS\.PostgreSQL\.Classes\.PredictedYearBuiltRemoveResult\.EmptiedReferences](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.classes.predictedyearbuiltremoveresult.emptiedreferences 'DiGi\.GIS\.PostgreSQL\.Classes\.PredictedYearBuiltRemoveResult\.EmptiedReferences') for an explicit `removeitemsbycountyids`. `dryrun` defaults to true, and a run on more objects than `limit` answers 413 and writes nothing. Removing a run already removed matches nothing, so a retry is harmless.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> RemovePredictedYearBuiltsByCountyIdsAsync(System.Collections.Generic.IEnumerable<string>? references, int[]? countyIds, System.Nullable<long> ticks, bool dryRun=true, int limit=10000, bool updateBuildingData=false, int commandTimeout=600, string? key=null, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.RemovePredictedYearBuiltsByCountyIdsAsync(System.Collections.Generic.IEnumerable_string_,int[],System.Nullable_long_,bool,int,bool,int,string,System.Threading.CancellationToken).references'></a>
+
+`references` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The references of the buildings to remove the run from, or none for every building of the parts\.
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.RemovePredictedYearBuiltsByCountyIdsAsync(System.Collections.Generic.IEnumerable_string_,int[],System.Nullable_long_,bool,int,bool,int,string,System.Threading.CancellationToken).countyIds'></a>
+
+`countyIds` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+The county parts to remove the run from, as a repeated `countyids` parameter\. Normally every polygon part of one county\.
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.RemovePredictedYearBuiltsByCountyIdsAsync(System.Collections.Generic.IEnumerable_string_,int[],System.Nullable_long_,bool,int,bool,int,string,System.Threading.CancellationToken).ticks'></a>
+
+`ticks` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[System\.Int64](https://learn.microsoft.com/en-us/dotnet/api/system.int64 'System\.Int64')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The stamp of the run, as [System\.DateTime\.Ticks](https://learn.microsoft.com/en-us/dotnet/api/system.datetime.ticks 'System\.DateTime\.Ticks')\. Required\.
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.RemovePredictedYearBuiltsByCountyIdsAsync(System.Collections.Generic.IEnumerable_string_,int[],System.Nullable_long_,bool,int,bool,int,string,System.Threading.CancellationToken).dryRun'></a>
+
+`dryRun` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+A value indicating whether the entries are only counted\. Defaults to true\.
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.RemovePredictedYearBuiltsByCountyIdsAsync(System.Collections.Generic.IEnumerable_string_,int[],System.Nullable_long_,bool,int,bool,int,string,System.Threading.CancellationToken).limit'></a>
+
+`limit` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The largest number of objects the request may rewrite, from 1 to 10000\. Defaults to 10000\.
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.RemovePredictedYearBuiltsByCountyIdsAsync(System.Collections.Generic.IEnumerable_string_,int[],System.Nullable_long_,bool,int,bool,int,string,System.Threading.CancellationToken).updateBuildingData'></a>
+
+`updateBuildingData` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+A value indicating whether the derived `building_data` columns of the changed buildings are recomputed after the removal commits\. Defaults to false\.
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.RemovePredictedYearBuiltsByCountyIdsAsync(System.Collections.Generic.IEnumerable_string_,int[],System.Nullable_long_,bool,int,bool,int,string,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds for each database command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\. Defaults to 600 seconds\.
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.RemovePredictedYearBuiltsByCountyIdsAsync(System.Collections.Generic.IEnumerable_string_,int[],System.Nullable_long_,bool,int,bool,int,string,System.Threading.CancellationToken).key'></a>
+
+`key` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The secret access key supplied in the request header\.
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.RemovePredictedYearBuiltsByCountyIdsAsync(System.Collections.Generic.IEnumerable_string_,int[],System.Nullable_long_,bool,int,bool,int,string,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken') to observe for cancellation requests\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. 200 with a [DiGi\.GIS\.PostgreSQL\.Classes\.PredictedYearBuiltRemoveResult](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.classes.predictedyearbuiltremoveresult 'DiGi\.GIS\.PostgreSQL\.Classes\.PredictedYearBuiltRemoveResult'), 413 with it when the run exceeds [limit](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.YearBuiltDataController.RemovePredictedYearBuiltsByCountyIdsAsync(System.Collections.Generic.IEnumerable_string_,int[],System.Nullable_long_,bool,int,bool,int,string,System.Threading.CancellationToken).limit 'DiGi\.GIS\.WebAPI\.Classes\.YearBuiltDataController\.RemovePredictedYearBuiltsByCountyIdsAsync\(System\.Collections\.Generic\.IEnumerable\<string\>, int\[\], System\.Nullable\<long\>, bool, int, bool, int, string, System\.Threading\.CancellationToken\)\.limit'), 401 without a valid key or with a flag disabled, 400 for invalid parameters, 503 on a transient database failure, or 500 when the removal \- or the recompute after it \- failed\.
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.RemoveUserYearBuiltAsync(DiGi.GIS.WebAPI.Classes.Parameter.UserYearBuiltParameter,System.Threading.CancellationToken)'></a>
+
+## YearBuiltDataController\.RemoveUserYearBuiltAsync\(UserYearBuiltParameter, CancellationToken\) Method
+
+Withdraws the signed\-in visitor's own user\-provided year built entry from one building\.
+
+The bearer token identifies the user, exactly as for [SetUserYearBuiltAsync\(UserYearBuiltParameter, CancellationToken\)](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.YearBuiltDataController.SetUserYearBuiltAsync(DiGi.GIS.WebAPI.Classes.Parameter.UserYearBuiltParameter,System.Threading.CancellationToken) 'DiGi\.GIS\.WebAPI\.Classes\.YearBuiltDataController\.SetUserYearBuiltAsync\(DiGi\.GIS\.WebAPI\.Classes\.Parameter\.UserYearBuiltParameter, System\.Threading\.CancellationToken\)'), and the same [AllowUpdateYearBuiltData](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher.AllowUpdateYearBuiltData 'DiGi\.GIS\.WebAPI\.Classes\.GISWebAPIConfigurationFileWatcher\.AllowUpdateYearBuiltData') flag gates it: withdrawing one's own label is the counterpart of setting it, not a moderation delete. The entry is looked for under every polygon part of the county the given part belongs to, and only an entry recorded by this user is withdrawn - a building whose entry another user recorded answers 403 and is left untouched. The objects themselves are kept.
+
+After a committed withdrawal the building's derived `building_data` columns are recomputed, best-effort: a failure there is logged and the withdrawal still answers 200.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> RemoveUserYearBuiltAsync(DiGi.GIS.WebAPI.Classes.Parameter.UserYearBuiltParameter? parameter, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.RemoveUserYearBuiltAsync(DiGi.GIS.WebAPI.Classes.Parameter.UserYearBuiltParameter,System.Threading.CancellationToken).parameter'></a>
+
+`parameter` [UserYearBuiltParameter](DiGi.GIS.WebAPI.Classes.Parameter.md#DiGi.GIS.WebAPI.Classes.Parameter.UserYearBuiltParameter 'DiGi\.GIS\.WebAPI\.Classes\.Parameter\.UserYearBuiltParameter')
+
+The building to withdraw the entry of; [Year](DiGi.GIS.WebAPI.Classes.Parameter.md#DiGi.GIS.WebAPI.Classes.Parameter.UserYearBuiltParameter.Year 'DiGi\.GIS\.WebAPI\.Classes\.Parameter\.UserYearBuiltParameter\.Year') and [Relation](DiGi.GIS.WebAPI.Classes.Parameter.md#DiGi.GIS.WebAPI.Classes.Parameter.UserYearBuiltParameter.Relation 'DiGi\.GIS\.WebAPI\.Classes\.Parameter\.UserYearBuiltParameter\.Relation') are ignored\.
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.RemoveUserYearBuiltAsync(DiGi.GIS.WebAPI.Classes.Parameter.UserYearBuiltParameter,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken') to observe for cancellation requests\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. 200 when the entry was withdrawn, 404 when the building holds no user entry, 403 when the entry belongs to another user, 401 without a valid user token, 400 for a disabled flag or an invalid body, or 500 when the withdrawal failed\.
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.RemoveUserYearBuiltsByCountyIdsAsync(System.Collections.Generic.IEnumerable_string_,int[],bool,int,string,System.Threading.CancellationToken)'></a>
+
+## YearBuiltDataController\.RemoveUserYearBuiltsByCountyIdsAsync\(IEnumerable\<string\>, int\[\], bool, int, string, CancellationToken\) Method
+
+Withdraws the user\-provided year built entry of the given buildings, whoever recorded it \- the moderation counterpart of [RemoveUserYearBuiltAsync\(UserYearBuiltParameter, CancellationToken\)](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.YearBuiltDataController.RemoveUserYearBuiltAsync(DiGi.GIS.WebAPI.Classes.Parameter.UserYearBuiltParameter,System.Threading.CancellationToken) 'DiGi\.GIS\.WebAPI\.Classes\.YearBuiltDataController\.RemoveUserYearBuiltAsync\(DiGi\.GIS\.WebAPI\.Classes\.Parameter\.UserYearBuiltParameter, System\.Threading\.CancellationToken\)')\.
+
+Gated by the access key and by [AllowDeleteYearBuiltData](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher.AllowDeleteYearBuiltData 'DiGi\.GIS\.WebAPI\.Classes\.GISWebAPIConfigurationFileWatcher\.AllowDeleteYearBuiltData'); either failing answers 401. The references are required, and are looked for under the named county parts only. `dryrun` defaults to true. The objects are kept. After a committed withdrawal the derived `building_data` columns of the withdrawn buildings are recomputed best-effort when [AllowUpdateBuildingData](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher.AllowUpdateBuildingData 'DiGi\.GIS\.WebAPI\.Classes\.GISWebAPIConfigurationFileWatcher\.AllowUpdateBuildingData') allows it.
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> RemoveUserYearBuiltsByCountyIdsAsync(System.Collections.Generic.IEnumerable<string>? references, int[]? countyIds, bool dryRun=true, int commandTimeout=600, string? key=null, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.RemoveUserYearBuiltsByCountyIdsAsync(System.Collections.Generic.IEnumerable_string_,int[],bool,int,string,System.Threading.CancellationToken).references'></a>
+
+`references` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The references of the buildings to withdraw the user entry of\. Required\.
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.RemoveUserYearBuiltsByCountyIdsAsync(System.Collections.Generic.IEnumerable_string_,int[],bool,int,string,System.Threading.CancellationToken).countyIds'></a>
+
+`countyIds` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+The county parts the buildings are stored under, as a repeated `countyids` parameter\. Normally every polygon part of one county\.
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.RemoveUserYearBuiltsByCountyIdsAsync(System.Collections.Generic.IEnumerable_string_,int[],bool,int,string,System.Threading.CancellationToken).dryRun'></a>
+
+`dryRun` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+A value indicating whether the buildings are only classified\. Defaults to true\.
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.RemoveUserYearBuiltsByCountyIdsAsync(System.Collections.Generic.IEnumerable_string_,int[],bool,int,string,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds for each database command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\. Defaults to 600 seconds\.
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.RemoveUserYearBuiltsByCountyIdsAsync(System.Collections.Generic.IEnumerable_string_,int[],bool,int,string,System.Threading.CancellationToken).key'></a>
+
+`key` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The secret access key supplied in the request header\.
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.RemoveUserYearBuiltsByCountyIdsAsync(System.Collections.Generic.IEnumerable_string_,int[],bool,int,string,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken') to observe for cancellation requests\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. 200 with a [DiGi\.GIS\.PostgreSQL\.Classes\.UserYearBuiltRemoveResult](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.classes.useryearbuiltremoveresult 'DiGi\.GIS\.PostgreSQL\.Classes\.UserYearBuiltRemoveResult'), 401 without a valid key or with the flag disabled, 400 for invalid parameters, 503 on a transient database failure, or 500 when the withdrawal failed\.
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.Result(DiGi.Core.Interfaces.ISerializableObject,bool)'></a>
+
+## YearBuiltDataController\.Result\(ISerializableObject, bool\) Method
+
+Answers a maintenance result as DiGi JSON: 200, or 413 when the request matched more than its limit and was therefore refused whole\.
+
+```csharp
+private Microsoft.AspNetCore.Mvc.ContentResult Result(DiGi.Core.Interfaces.ISerializableObject serializableObject, bool exceeded);
+```
+#### Parameters
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.Result(DiGi.Core.Interfaces.ISerializableObject,bool).serializableObject'></a>
+
+`serializableObject` [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')
+
+The result to answer with\.
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.Result(DiGi.Core.Interfaces.ISerializableObject,bool).exceeded'></a>
+
+`exceeded` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+A value indicating whether the request exceeded its limit\.
+
+#### Returns
+[Microsoft\.AspNetCore\.Mvc\.ContentResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.contentresult 'Microsoft\.AspNetCore\.Mvc\.ContentResult')  
+The [Microsoft\.AspNetCore\.Mvc\.ContentResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.contentresult 'Microsoft\.AspNetCore\.Mvc\.ContentResult') carrying the result\.
 
 <a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.SetUserYearBuiltAsync(DiGi.GIS.WebAPI.Classes.Parameter.UserYearBuiltParameter,System.Threading.CancellationToken)'></a>
 
@@ -8398,6 +10295,53 @@ The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dot
 #### Returns
 [System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
 A task that represents the asynchronous operation\. 200 on a committed write, 404 when no building holds the reference under the given part, 401 without a valid user token, 400 for a disabled flag or an invalid body, or 500 when the write failed\.
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.UpdateBuildingDataByCountyIdsAsync(System.Collections.Generic.IEnumerable_string_,int[],int,string,System.Threading.CancellationToken)'></a>
+
+## YearBuiltDataController\.UpdateBuildingDataByCountyIdsAsync\(IEnumerable\<string\>, int\[\], int, string, CancellationToken\) Method
+
+Recomputes the derived year built columns of `building_data` \- predicted, user and calculated \- from the stored history of the given county parts, writing NULL where the history no longer holds a value\.
+
+Gated by the access key and by [AllowUpdateBuildingData](DiGi.GIS.WebAPI.Classes.md#DiGi.GIS.WebAPI.Classes.GISWebAPIConfigurationFileWatcher.AllowUpdateBuildingData 'DiGi\.GIS\.WebAPI\.Classes\.GISWebAPIConfigurationFileWatcher\.AllowUpdateBuildingData'); either failing answers 401. With references in the body only those buildings are recomputed; without, every building holding a `year_built_data` or a `building_data` row under the parts. A building with neither a building data row nor a value is not written, so the call never adds empty rows. The result is a [DiGi\.GIS\.PostgreSQL\.Classes\.BuildingDataYearBuiltUpdateResult](https://learn.microsoft.com/en-us/dotnet/api/digi.gis.postgresql.classes.buildingdatayearbuiltupdateresult 'DiGi\.GIS\.PostgreSQL\.Classes\.BuildingDataYearBuiltUpdateResult').
+
+```csharp
+public System.Threading.Tasks.Task<Microsoft.AspNetCore.Mvc.IActionResult> UpdateBuildingDataByCountyIdsAsync(System.Collections.Generic.IEnumerable<string>? references, int[]? countyIds, int commandTimeout=600, string? key=null, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.UpdateBuildingDataByCountyIdsAsync(System.Collections.Generic.IEnumerable_string_,int[],int,string,System.Threading.CancellationToken).references'></a>
+
+`references` [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+
+The references of the buildings to recompute, or none for every building of the parts\.
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.UpdateBuildingDataByCountyIdsAsync(System.Collections.Generic.IEnumerable_string_,int[],int,string,System.Threading.CancellationToken).countyIds'></a>
+
+`countyIds` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
+
+The county parts to recompute, as a repeated `countyids` parameter\. Normally every polygon part of one county\.
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.UpdateBuildingDataByCountyIdsAsync(System.Collections.Generic.IEnumerable_string_,int[],int,string,System.Threading.CancellationToken).commandTimeout'></a>
+
+`commandTimeout` [System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+The timeout in seconds for each database command\. A value of 0 disables the timeout; a negative value is refused with HTTP 400\. Defaults to 600 seconds\.
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.UpdateBuildingDataByCountyIdsAsync(System.Collections.Generic.IEnumerable_string_,int[],int,string,System.Threading.CancellationToken).key'></a>
+
+`key` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The secret access key supplied in the request header\.
+
+<a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.UpdateBuildingDataByCountyIdsAsync(System.Collections.Generic.IEnumerable_string_,int[],int,string,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken') to observe for cancellation requests\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')[Microsoft\.AspNetCore\.Mvc\.IActionResult](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.iactionresult 'Microsoft\.AspNetCore\.Mvc\.IActionResult')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task-1 'System\.Threading\.Tasks\.Task\`1')  
+A task that represents the asynchronous operation\. 200 with the counts, 401 without a valid key or with the flag disabled, 400 for invalid parameters, 503 on a transient database failure, or 500 when the recompute failed\.
 
 <a name='DiGi.GIS.WebAPI.Classes.YearBuiltDataController.UpdateItemsAsync(System.Text.Json.Nodes.JsonArray,string,string,System.Threading.CancellationToken)'></a>
 
